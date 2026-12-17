@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d0o1e2f06at31"]
+
+[ext_resource type="PackedScene" uid="uid://bxpopq6f1dwwp" path="res://game/paint/paint.tscn" id="1_8fcwd"]
+
+[node name="Main" type="Node" unique_id=870863525]
+
+[node name="Paint" parent="." unique_id=2136860228 instance=ExtResource("1_8fcwd")]
+position = Vector2(213, 187)
