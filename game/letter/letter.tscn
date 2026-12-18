@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c45mljlg64g4a"]
+
+[ext_resource type="Script" uid="uid://biyidajgpd7b7" path="res://game/letter/letter.gd" id="1_ivnop"]
+
+[sub_resource type="Gradient" id="Gradient_ivnop"]
+offsets = PackedFloat32Array(0.58076924)
+colors = PackedColorArray(0.75834006, 0.68180794, 0.46228695, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l2lrw"]
+gradient = SubResource("Gradient_ivnop")
+width = 512
+height = 384
+
+[sub_resource type="Gradient" id="Gradient_q5lfo"]
+offsets = PackedFloat32Array(0.58076924)
+colors = PackedColorArray(0.8843776, 0.82464546, 0.6541788, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tjbdr"]
+gradient = SubResource("Gradient_q5lfo")
+width = 512
+height = 384
+
+[node name="Letter" type="Node2D" unique_id=339681920]
+script = ExtResource("1_ivnop")
+
+[node name="DropShadow" type="Sprite2D" parent="." unique_id=791425891]
+position = Vector2(8, 8)
+texture = SubResource("GradientTexture2D_l2lrw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1864213279]
+texture = SubResource("GradientTexture2D_tjbdr")
+
+[node name="Text" type="Control" parent="." unique_id=1460282578]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -256.0
+offset_top = -192.0
+offset_right = 256.0
+offset_bottom = 192.0
+
+[node name="Greetings" type="Label" parent="Text" unique_id=1820874551]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 151.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Dear Santa,"
+vertical_alignment = 1
+
+[node name="LetterHints" type="Label" parent="Text" unique_id=1592537923]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(480, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 80.0
+offset_right = 240.0
+offset_bottom = 270.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 24
+text = "        Hints hints hints huss huss huss aaaaaaaaaaaaaa AAAAAAAAAAAAAAAAA
+Star light, star bright, first star I see tonight, I wish I may, I wish I might, have this wish I wish tonight
+
+Christ is King"
+autowrap_mode = 3
+
+[node name="WriterName" type="Label" parent="Text" unique_id=1232010693]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 360.0
+offset_top = 336.0
+offset_right = 495.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Name"
+horizontal_alignment = 2
+vertical_alignment = 1

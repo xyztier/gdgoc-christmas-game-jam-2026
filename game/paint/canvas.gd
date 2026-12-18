@@ -21,6 +21,7 @@ var image : Image = null
 
 
 @onready var colors : GridContainer = %Colors
+@onready var brush_size_slider : HSlider = %SizeSlider
 
 
 func _ready() -> void:
@@ -34,6 +35,7 @@ func _ready() -> void:
 						paint_color = c.color
 		)
 
+	brush_size_slider.value = brush_size
 	_update_canvas()
 
 
@@ -84,3 +86,7 @@ func _on_canvas_eraser_pressed() -> void:
 
 func _on_canvas_clear_pressed() -> void:
 	_update_canvas()
+
+
+func _on_brush_size_value_changed(value : float) -> void:
+	brush_size = int(value)
