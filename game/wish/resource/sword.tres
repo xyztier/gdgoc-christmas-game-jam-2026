@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://bs8btfj3op2cx"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_kdeqk"]
+
+[resource]
+script = ExtResource("1_kdeqk")
+greetings = "Santa,"
+regards = "From,"
+writer = "Ruby"
+hint = "I wish for a very very very long knife with a big handle that can fit in my hands."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

@@ -18,6 +18,7 @@ extends Sprite2D
 
 
 var image : Image = null
+var bucket_fill : bool = false
 
 
 @onready var colors : GridContainer = %Colors
@@ -67,10 +68,51 @@ func _input(event : InputEvent) -> void:
 
 
 func _paint(pos : Vector2) -> void:
-	image.fill_rect(
-		Rect2i(pos, Vector2i(1, 1)).grow(brush_size),
-		paint_color
-	)
+	if not bucket_fill:
+		image.fill_rect(
+			Rect2i(pos, Vector2i(1, 1)).grow(brush_size),
+			paint_color
+		)
+
+	else:
+		if not _in_canvas_bounds(pos):
+			return
+
+		var color_at_pos : Color = image.get_pixelv(pos)
+		if color_at_pos == paint_color:
+			return
+
+		var pos_i : Vector2i = Vector2i(pos.floor())
+
+		var visited : Dictionary[Vector2i, bool] = {}
+		var queue : Array[Vector2i] = []
+
+		visited[pos_i] = true
+		queue.append(pos)
+
+		while not queue.is_empty():
+			var current_pos : Vector2i = queue.pop_front()
+
+			for p : Vector2i in [
+				current_pos + Vector2i.UP,
+				current_pos + Vector2i.LEFT,
+				current_pos + Vector2i.DOWN,
+				current_pos + Vector2i.RIGHT
+			]:
+				if not _in_canvas_bounds(p):
+					continue
+
+				var color_at_p = image.get_pixelv(p)
+				if color_at_p != color_at_pos:
+					continue
+
+				if p in visited:
+					continue
+
+				visited[p] = true
+				queue.append(p)
+
+			image.set_pixelv(current_pos, paint_color)
 
 
 func _update_canvas() -> void:
@@ -78,6 +120,13 @@ func _update_canvas() -> void:
 			canvas_size.x, canvas_size.y, false, Image.FORMAT_RGBA8)
 	image.fill(background)
 	texture = ImageTexture.create_from_image(image)
+
+
+func _in_canvas_bounds(pos : Vector2i) -> bool:
+	return (
+		0 <= pos.x and pos.x < canvas_size.x and
+		0 <= pos.y and pos.y < canvas_size.y
+	)
 
 
 func _on_canvas_eraser_pressed() -> void:
@@ -90,3 +139,7 @@ func _on_canvas_clear_pressed() -> void:
 
 func _on_brush_size_value_changed(value : float) -> void:
 	brush_size = int(value)
+
+
+func _on_fill_button_toggled(toggle : bool) -> void:
+	bucket_fill = toggle

@@ -9,15 +9,3 @@
 
 [node name="Letter" parent="." unique_id=911842195 instance=ExtResource("2_6vymn")]
 position = Vector2(373, 288)
-
-[node name="SubmitButton" type="Button" parent="." unique_id=650109692]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 256.0
-offset_top = -120.0
-offset_right = 504.0
-offset_bottom = -67.0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 32
-text = "SUBMIT"

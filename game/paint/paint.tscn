@@ -14,6 +14,24 @@ data = {
 [sub_resource type="ImageTexture" id="ImageTexture_2fv5t"]
 image = SubResource("Image_s5w5b")
 
+[sub_resource type="Gradient" id="Gradient_stln4"]
+offsets = PackedFloat32Array(0.9356165)
+colors = PackedColorArray(0.5460003, 0.54600036, 0.54600036, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kd3ar"]
+gradient = SubResource("Gradient_stln4")
+width = 32
+height = 72
+
+[sub_resource type="Gradient" id="Gradient_cmdpt"]
+offsets = PackedFloat32Array(0.9356165)
+colors = PackedColorArray(0.3563777, 0.35637775, 0.35637763, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_stln4"]
+gradient = SubResource("Gradient_cmdpt")
+width = 32
+height = 72
+
 [sub_resource type="Gradient" id="Gradient_s5w5b"]
 offsets = PackedFloat32Array(0.004109631, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -34,7 +52,7 @@ fill_to = Vector2(0, 1)
 [node name="Paint" type="Node" unique_id=379039805]
 
 [node name="Canvas" type="Sprite2D" parent="." unique_id=1699250503]
-position = Vector2(928, 272)
+position = Vector2(912, 360)
 texture = SubResource("ImageTexture_2fv5t")
 script = ExtResource("1_s5w5b")
 
@@ -55,13 +73,31 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -416.0
-offset_top = -168.0
-offset_right = -32.0
-offset_bottom = -76.0
+offset_left = -432.0
+offset_top = -595.0
+offset_right = -48.0
+offset_bottom = -496.0
 grow_horizontal = 0
 grow_vertical = 0
 metadata/_edit_group_ = true
+
+[node name="BrushSize" type="HBoxContainer" parent="UiLayer/CanvasEditor" unique_id=393319979]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UiLayer/CanvasEditor/BrushSize" unique_id=323525899]
+layout_mode = 2
+text = "Size"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SizeSlider" type="HSlider" parent="UiLayer/CanvasEditor/BrushSize" unique_id=1380623261]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 10.0
+value = 1.0
+rounded = true
 
 [node name="Selection" type="HBoxContainer" parent="UiLayer/CanvasEditor" unique_id=781965390]
 layout_mode = 2
@@ -71,14 +107,14 @@ theme_override_constants/separation = 8
 
 [node name="Colors" type="GridContainer" parent="UiLayer/CanvasEditor/Selection" unique_id=904498357]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(312, 72)
-custom_maximum_size = Vector2(312, 72)
+custom_minimum_size = Vector2(272, 72)
+custom_maximum_size = Vector2(272, 72)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
-columns = 8
+columns = 7
 
 [node name="White" type="ColorRect" parent="UiLayer/CanvasEditor/Selection/Colors" unique_id=1556522084]
 layout_mode = 2
@@ -97,12 +133,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(0, 0, 1, 1)
 
-[node name="BlueViolet" type="ColorRect" parent="UiLayer/CanvasEditor/Selection/Colors" unique_id=415573433]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.43296897, 0.10229025, 0.7227555, 1)
-
 [node name="Violet" type="ColorRect" parent="UiLayer/CanvasEditor/Selection/Colors" unique_id=521443658]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -114,12 +144,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(1, 0, 0.5568628, 1)
-
-[node name="Pink" type="ColorRect" parent="UiLayer/CanvasEditor/Selection/Colors" unique_id=1295883656]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.9999985, 0.5083058, 0.6201929, 1)
 
 [node name="Red" type="ColorRect" parent="UiLayer/CanvasEditor/Selection/Colors" unique_id=1614305807]
 layout_mode = 2
@@ -175,6 +199,21 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(1, 0.78431374, 0, 1)
 
+[node name="FillButton" type="TextureButton" parent="UiLayer/CanvasEditor/Selection" unique_id=830552939]
+layout_mode = 2
+toggle_mode = true
+texture_normal = SubResource("GradientTexture2D_kd3ar")
+texture_pressed = SubResource("GradientTexture2D_stln4")
+
+[node name="Label" type="Label" parent="UiLayer/CanvasEditor/Selection/FillButton" unique_id=2025274555]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Fill"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Buttons" type="VBoxContainer" parent="UiLayer/CanvasEditor/Selection" unique_id=860875700]
 layout_mode = 2
 theme_override_constants/separation = 8
@@ -210,34 +249,36 @@ text = "Clear"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BrushSize" type="HBoxContainer" parent="UiLayer/CanvasEditor" unique_id=393319979]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UiLayer/CanvasEditor/BrushSize" unique_id=323525899]
-layout_mode = 2
-text = "Size"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SizeSlider" type="HSlider" parent="UiLayer/CanvasEditor/BrushSize" unique_id=1380623261]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 10.0
-rounded = true
-
-[node name="LineEdit" type="LineEdit" parent="." unique_id=1139905424]
-anchors_preset = 1
+[node name="ItemNameGuess" type="LineEdit" parent="." unique_id=1139905424]
+anchors_preset = 3
 anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
-offset_left = -416.0
-offset_top = 40.0
-offset_right = -32.0
-offset_bottom = 72.0
+anchor_bottom = 1.0
+offset_left = -432.0
+offset_top = -80.0
+offset_right = -184.0
+offset_bottom = -48.0
 grow_horizontal = 0
+grow_vertical = 0
 placeholder_text = "What is the name of this item?"
+alignment = 1
 
+[node name="SubmitButton" type="Button" parent="." unique_id=1100036990]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -80.0
+offset_right = -48.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "SUBMIT"
+
+[connection signal="value_changed" from="UiLayer/CanvasEditor/BrushSize/SizeSlider" to="Canvas" method="_on_brush_size_value_changed"]
+[connection signal="toggled" from="UiLayer/CanvasEditor/Selection/FillButton" to="Canvas" method="_on_fill_button_toggled"]
 [connection signal="pressed" from="UiLayer/CanvasEditor/Selection/Buttons/CanvasEraser" to="Canvas" method="_on_canvas_eraser_pressed"]
 [connection signal="pressed" from="UiLayer/CanvasEditor/Selection/Buttons/CanvasClear" to="Canvas" method="_on_canvas_clear_pressed"]
-[connection signal="value_changed" from="UiLayer/CanvasEditor/BrushSize/SizeSlider" to="Canvas" method="_on_brush_size_value_changed"]

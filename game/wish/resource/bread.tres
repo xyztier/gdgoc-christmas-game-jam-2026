@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_qvhr6")
-names = Array[String](["Bread"])
-hints = Array[String](["3 wheat in a single horizontal row.", "I don't know what it's called, but it's food that shares the same name as an American soft rock band from the 1970s."])
+greetings = "To Nicholas of Myra,"
+regards = "From your brother in Christ,"
+writer = "ZTIER"
+hint = "My... I don’t know what it’s called, but it’s a golden brown oval with claw marks in the middle. It also shares the same name as an American soft rock band from the 1970s. Thanks!"
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

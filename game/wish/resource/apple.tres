@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_epf1d")
-names = Array[String](["Apple", "Red apple", "Red fruit with short stem on its head"])
-hints = Array[String](["I wish for an apple.", "I want a sweet red fruit! That one with the short stem on its head!"])
+greetings = "To Santa:"
+regards = "Sincerely,"
+writer = "Ihsan"
+hint = "That red fruit that Isaac Newton saw fall to the ground. Can I have that one?"
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

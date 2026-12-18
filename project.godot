@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Christ is King"
+config/name="Wishualizer"
 run/main_scene="uid://d0o1e2f06at31"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
