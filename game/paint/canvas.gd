@@ -152,15 +152,15 @@ func submit() -> void:
 	update_canvas() # Clear
 
 	# Cool anim
-	var tween : Tween = get_tree().create_tween()
-	tween.tween_property(
+	var twen : Tween = get_tree().create_tween()
+	twen.tween_property(
 		paper,
 		"global_position:y",
 		paper.global_position.y + 575.0,
 		1.5
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
-	await tween.finished
+	await twen.finished
 	paper.queue_free()
 
 

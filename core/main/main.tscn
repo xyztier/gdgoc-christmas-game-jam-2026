@@ -3,6 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://bxpopq6f1dwwp" path="res://game/paint/paint.tscn" id="1_8fcwd"]
 [ext_resource type="Script" uid="uid://c4cgnjb3osj4u" path="res://core/main/main.gd" id="1_vwfi5"]
 [ext_resource type="PackedScene" uid="uid://c45mljlg64g4a" path="res://game/letter/letter.tscn" id="2_6vymn"]
+[ext_resource type="Texture2D" uid="uid://cmgghuie0s8yd" path="res://assets/art/desk.jpg" id="4_yibi5"]
+
+[sub_resource type="Gradient" id="Gradient_yibi5"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.5019608)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kd3ar"]
+gradient = SubResource("Gradient_yibi5")
 
 [node name="Main" type="Node" unique_id=870863525]
 script = ExtResource("1_vwfi5")
@@ -10,29 +18,35 @@ script = ExtResource("1_vwfi5")
 [node name="Paint" parent="." unique_id=2136860228 instance=ExtResource("1_8fcwd")]
 unique_name_in_owner = true
 
+[node name="LettersShadow" type="Sprite2D" parent="." unique_id=163784816]
+unique_name_in_owner = true
+position = Vector2(343.5, 15.000001)
+scale = Vector2(6.421875, 2.09375)
+texture = SubResource("GradientTexture2D_kd3ar")
+
 [node name="Letters" type="Node2D" parent="." unique_id=608746456]
 unique_name_in_owner = true
 
 [node name="Letter1" parent="Letters" unique_id=911842195 instance=ExtResource("2_6vymn")]
-position = Vector2(340, 361)
+position = Vector2(344, -187)
+rotation = 1.5707964
 
 [node name="Letter2" parent="Letters" unique_id=339681920 instance=ExtResource("2_6vymn")]
-position = Vector2(365, -189)
+position = Vector2(333, -197)
 rotation = 1.5707964
 
 [node name="Letter3" parent="Letters" unique_id=710508791 instance=ExtResource("2_6vymn")]
-position = Vector2(361, -193)
+position = Vector2(325, -208)
 rotation = 1.5707964
 
 [node name="Letter4" parent="Letters" unique_id=962482527 instance=ExtResource("2_6vymn")]
-position = Vector2(353, -197)
+position = Vector2(348, -223)
 rotation = 1.5707964
 
 [node name="Letter5" parent="Letters" unique_id=486622518 instance=ExtResource("2_6vymn")]
-position = Vector2(350, -204)
-rotation = 1.5707964
+position = Vector2(334, 373)
 
-[node name="TemporaryDesk" type="ColorRect" parent="." unique_id=1374852253]
+[node name="TemporaryDesk" type="TextureRect" parent="." unique_id=639256737]
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.28639936, 0.14206284, 0.046974994, 1)
+texture = ExtResource("4_yibi5")
 metadata/_edit_lock_ = true
 
 [node name="TemporaryCanvasHolder" type="ColorRect" parent="." unique_id=575990178]
