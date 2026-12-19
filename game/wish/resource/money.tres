@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1_0xddv")
-greetings = "Dear Santa Claus,"
+greetings = "To my dearest friend Saint Nicholas,"
 regards = "Yours truly,"
 writer = "Benjamin"
-hint = "Can I have more of this green paper that people pass around a lot in exchange for goods and services? It has a face of some guy in the middle."
+item_names = Array[String](["Money", "Cash", "Moolah", "Paldo", "Moneh"])
+hint = "Can I have more of this green rectangle? It has a number on the top-left and bottom-right corners and the face of some guy in the middle."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

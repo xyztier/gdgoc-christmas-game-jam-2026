@@ -54,7 +54,7 @@ func _ready() -> void:
 
 func _on_submit_button_pressed() -> void:
 	# Increment day
-	if wishes_today.is_empty():
+	if current_letter_index == 5 or wishes_today.is_empty():
 		current_day += 1
 		current_letter_index = 0
 		next_letter_index = 1
@@ -77,25 +77,27 @@ func _on_submit_button_pressed() -> void:
 		push_warning("Add fallback for empty 'item_name_guess' text value.")
 		return
 
+	var tween : Tween = get_tree().create_tween().set_parallel(true)
+
 	var current_letter : Letter = letters.get_child(current_letter_index)
 	var next_letter : Letter = letters.get_child(next_letter_index)
 
 	# Cool next letter go down anim
-	var tween : Tween = get_tree().create_tween().set_parallel(true)
-	tween.tween_property(
-		next_letter,
-		"global_position",
-		current_letter.global_position, # Wow magic number
-		1.5, # seconds
-	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	if next_letter:
+		tween.tween_property(
+			next_letter,
+			"global_position",
+			current_letter.global_position, # Wow magic number
+			1.5, # seconds
+		).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
-	# And also rotation
-	tween.tween_property(
-		next_letter,
-		"rotation_degrees",
-		current_letter.rotation_degrees, # Wow magic number
-		1.5, # seconds
-	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+		# And also rotation
+		tween.tween_property(
+			next_letter,
+			"rotation_degrees",
+			current_letter.rotation_degrees, # Wow magic number
+			1.5, # seconds
+		).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
 	# Cool current letter go down anim
 	tween.tween_property(

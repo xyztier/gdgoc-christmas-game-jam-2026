@@ -17,19 +17,19 @@ unique_name_in_owner = true
 position = Vector2(340, 361)
 
 [node name="Letter2" parent="Letters" unique_id=339681920 instance=ExtResource("2_6vymn")]
-position = Vector2(376, -200)
+position = Vector2(365, -189)
 rotation = 1.5707964
 
 [node name="Letter3" parent="Letters" unique_id=710508791 instance=ExtResource("2_6vymn")]
-position = Vector2(352, -216)
+position = Vector2(361, -193)
 rotation = 1.5707964
 
 [node name="Letter4" parent="Letters" unique_id=962482527 instance=ExtResource("2_6vymn")]
-position = Vector2(328, -232)
+position = Vector2(353, -197)
 rotation = 1.5707964
 
 [node name="Letter5" parent="Letters" unique_id=486622518 instance=ExtResource("2_6vymn")]
-position = Vector2(304, -248)
+position = Vector2(350, -204)
 rotation = 1.5707964
 
 [node name="TemporaryDesk" type="ColorRect" parent="." unique_id=1374852253]

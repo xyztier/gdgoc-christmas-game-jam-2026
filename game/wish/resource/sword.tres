@@ -7,5 +7,6 @@ script = ExtResource("1_kdeqk")
 greetings = "Santa,"
 regards = "From,"
 writer = "Ruby"
+item_names = Array[String](["Sword", "Long dagger", "Long knife", "Very very very long knife with a big handle"])
 hint = "I wish for a very very very long knife with a big handle that can fit in my hands."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

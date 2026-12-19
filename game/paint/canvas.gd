@@ -24,10 +24,15 @@ var bucket_fill : bool = false
 @onready var colors : GridContainer = %Colors
 @onready var brush_size_slider : HSlider = %SizeSlider
 @onready var canvas : Sprite2D = %Canvas
+@onready var fill_label : Label = %FillLabel
+@onready var color_highlight: ColorRect = %ColorHighlight
 
 
 func _ready() -> void:
+	color_highlight.hide()
+
 	# Initialize color selection
+	# What in the world is this nested nightmare
 	for c : ColorRect in colors.get_children():
 		c.gui_input.connect(
 			func(event : InputEvent) -> void:
@@ -35,6 +40,12 @@ func _ready() -> void:
 					if event.is_pressed() and \
 					event.button_index == MOUSE_BUTTON_LEFT:
 						paint_color = c.color
+						color_highlight.global_position =\
+							c.global_position - Vector2(2, 2)
+						if color_highlight.size != Vector2(36, 36):
+							color_highlight.size = Vector2(36, 36)
+						if not color_highlight.visible:
+							color_highlight.show()
 		)
 
 	brush_size_slider.value = brush_size
@@ -149,9 +160,20 @@ func submit() -> void:
 		1.5
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
+	await tween.finished
+	paper.queue_free()
+
 
 func _on_canvas_eraser_pressed() -> void:
+	if paint_color == background:
+		return
+
 	paint_color = background
+	color_highlight.size = Vector2(68, 36)
+	color_highlight.global_position = Vector2(1038, 78)
+
+	if not color_highlight.visible:
+		color_highlight.show()
 
 
 func _on_canvas_clear_pressed() -> void:
@@ -164,3 +186,4 @@ func _on_brush_size_value_changed(value : float) -> void:
 
 func _on_fill_button_toggled(toggle : bool) -> void:
 	bucket_fill = toggle
+	fill_label.text = "Fill\nOn" if toggle else "Fill\nOff"

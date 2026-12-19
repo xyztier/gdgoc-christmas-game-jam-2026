@@ -7,5 +7,6 @@ script = ExtResource("1_qvhr6")
 greetings = "To Nicholas of Myra,"
 regards = "From your brother in Christ,"
 writer = "ZTIER"
+item_names = Array[String](["Bread", "Bred"])
 hint = "My... I don’t know what it’s called, but it’s a golden brown oval with claw marks in the middle. It also shares the same name as an American soft rock band from the 1970s. Thanks!"
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

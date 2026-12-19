@@ -2,14 +2,19 @@
 
 [ext_resource type="Script" uid="uid://biyidajgpd7b7" path="res://game/letter/letter.gd" id="1_ivnop"]
 
-[sub_resource type="Gradient" id="Gradient_ivnop"]
-offsets = PackedFloat32Array(0.58076924)
-colors = PackedColorArray(0.75834006, 0.68180794, 0.46228695, 1)
+[sub_resource type="Gradient" id="Gradient_l2lrw"]
+offsets = PackedFloat32Array(0.60891724)
+colors = PackedColorArray(0.5529412, 0.49019608, 0.29411766, 0.5019608)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_l2lrw"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kd3ar"]
+gradient = SubResource("Gradient_l2lrw")
+
+[sub_resource type="Gradient" id="Gradient_ivnop"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.7085931, 0.637289, 0.41574824, 0.5019608)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vwfi5"]
 gradient = SubResource("Gradient_ivnop")
-width = 512
-height = 384
 
 [sub_resource type="Gradient" id="Gradient_q5lfo"]
 offsets = PackedFloat32Array(0.58076924)
@@ -23,9 +28,21 @@ height = 384
 [node name="Letter" type="Node2D" unique_id=339681920]
 script = ExtResource("1_ivnop")
 
-[node name="DropShadow" type="Sprite2D" parent="." unique_id=791425891]
-position = Vector2(8, 8)
-texture = SubResource("GradientTexture2D_l2lrw")
+[node name="DropShadow" type="Sprite2D" parent="." unique_id=811474069]
+position = Vector2(8, 8.000015)
+scale = Vector2(8, 6.0000005)
+texture = SubResource("GradientTexture2D_kd3ar")
+
+[node name="DropLight" type="Sprite2D" parent="." unique_id=117471593]
+position = Vector2(0, -192)
+scale = Vector2(8.25, 0.25000033)
+texture = SubResource("GradientTexture2D_vwfi5")
+
+[node name="DropLight2" type="Sprite2D" parent="." unique_id=1221138252]
+position = Vector2(-256.00003, 8.046945)
+rotation = 1.5707964
+scale = Vector2(5.9984665, 0.25005)
+texture = SubResource("GradientTexture2D_vwfi5")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1864213279]
 texture = SubResource("GradientTexture2D_tjbdr")

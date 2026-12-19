@@ -82,7 +82,6 @@ offset_right = -48.0
 offset_bottom = -496.0
 grow_horizontal = 0
 grow_vertical = 0
-metadata/_edit_group_ = true
 
 [node name="BrushSize" type="HBoxContainer" parent="Ui/UiLayer/CanvasEditor" unique_id=393319979]
 layout_mode = 2
@@ -184,17 +183,17 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(1, 1, 0, 1)
 
-[node name="YellowGreen" type="ColorRect" parent="Ui/UiLayer/CanvasEditor/Selection/Colors" unique_id=623630802]
+[node name="LightGreen" type="ColorRect" parent="Ui/UiLayer/CanvasEditor/Selection/Colors" unique_id=623630802]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-color = Color(0.6039216, 0.8039216, 0.19607843, 1)
+color = Color(0, 0.8352941, 0, 1)
 
-[node name="Green" type="ColorRect" parent="Ui/UiLayer/CanvasEditor/Selection/Colors" unique_id=969713219]
+[node name="DarkGreen" type="ColorRect" parent="Ui/UiLayer/CanvasEditor/Selection/Colors" unique_id=969713219]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-color = Color(0, 1, 0, 1)
+color = Color(5.751625e-06, 0.64805865, 1.92523e-07, 1)
 
 [node name="YellowOrange" type="ColorRect" parent="Ui/UiLayer/CanvasEditor/Selection/Colors" unique_id=1285209259]
 layout_mode = 2
@@ -208,12 +207,15 @@ toggle_mode = true
 texture_normal = SubResource("GradientTexture2D_kd3ar")
 texture_pressed = SubResource("GradientTexture2D_stln4")
 
-[node name="Label" type="Label" parent="Ui/UiLayer/CanvasEditor/Selection/FillButton" unique_id=2025274555]
+[node name="FillLabel" type="Label" parent="Ui/UiLayer/CanvasEditor/Selection/FillButton" unique_id=2025274555]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 32.0
 offset_bottom = 72.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Fill"
+theme_override_constants/line_spacing = -8
+text = "Fill
+Off"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -251,6 +253,17 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Clear"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorHighlight" type="ColorRect" parent="Ui/UiLayer" unique_id=237591655]
+unique_name_in_owner = true
+visible = false
+z_index = -1
+layout_mode = 0
+offset_left = 1038.0
+offset_top = 78.0
+offset_right = 1106.0
+offset_bottom = 114.0
+color = Color(0.5882353, 0.5882353, 0.5882353, 1)
 
 [connection signal="value_changed" from="Ui/UiLayer/CanvasEditor/BrushSize/SizeSlider" to="." method="_on_brush_size_value_changed"]
 [connection signal="toggled" from="Ui/UiLayer/CanvasEditor/Selection/FillButton" to="." method="_on_fill_button_toggled"]

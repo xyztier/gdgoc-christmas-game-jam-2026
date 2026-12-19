@@ -7,5 +7,6 @@ script = ExtResource("1_epf1d")
 greetings = "To Santa:"
 regards = "Sincerely,"
 writer = "Ihsan"
-hint = "That red, plump, spherical fruit with a short brown stem on top. Add a leaf on the stem for aura. Can I have that one?"
+item_names = Array[String](["Apple", "Red apple", "Appl", "Apel"])
+hint = "I want a red circle that is broader at the top, which also curves like a heart. It has a short brownish stem at the top, and that stem sometimes has a green leaf on the side."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

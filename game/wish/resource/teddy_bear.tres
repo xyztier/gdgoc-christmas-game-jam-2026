@@ -7,5 +7,6 @@ script = ExtResource("1_vayci")
 greetings = "Hello, Santa!"
 regards = "Sincerely yours,"
 writer = "William"
-hint = "What I want for Christmas is something I can hug! A cute and furry brown beast with two buttons for eyes and a ribbon on its neck!"
+item_names = Array[String](["Bear", "Teddy Bear", "Bear plush", "Cute and furry brown beast", "Freddy Fazbear", "Freddy", "Ar ar ar ar ar", "Plush", "Stuffed bear", "Stuffed animal", "Animal plush", "Stuffed plush"])
+hint = "What I want for Christmas is something I can hug! A cute and furry brown beast with two buttons for eyes, a white snout, and a ribbon on its neck!"
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"
