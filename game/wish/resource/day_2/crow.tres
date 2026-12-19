@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://dkpakr60bo3t3"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_3ca2t"]
+
+[resource]
+script = ExtResource("1_3ca2t")
+greetings = "To Santa:"
+regards = "Sincerely,"
+writer = "Geopelia"
+item_names = Array[String](["Crow"])
+hint = "Infinite salutations!
+
+Can I have a bird? Those smart ones that are as dark as the night sky. A group of them is called a \"death\" or \"murder\" or whatever?"
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

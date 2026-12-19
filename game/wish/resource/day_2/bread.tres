@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Wish" format=3 uid="uid://bh1w762lmd56y"]
 
-[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_qvhr6"]
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_f7f2t"]
 
 [resource]
-script = ExtResource("1_qvhr6")
+script = ExtResource("1_f7f2t")
 greetings = "To Nicholas of Myra,"
 regards = "From your brother in Christ,"
 writer = "ZTIER"

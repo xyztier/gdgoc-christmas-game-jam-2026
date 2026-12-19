@@ -9,7 +9,7 @@ extends Node2D
 
 
 @export var background : Color = Color("F1E9D2")
-@export var paint_color : Color = Color.RED
+@export var paint_color : Color = Color("F1E9D2")
 @export var canvas_size : Vector2i = Vector2i(384, 384) :
 	set(value):
 		canvas_size = value
@@ -30,6 +30,7 @@ var bucket_fill : bool = false
 
 func _ready() -> void:
 	color_highlight.hide()
+	paint_color = background
 
 	# Initialize color selection
 	# What in the world is this nested nightmare

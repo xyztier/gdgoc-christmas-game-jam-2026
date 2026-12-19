@@ -1,0 +1,400 @@
+[gd_scene format=3 uid="uid://d0o1e2f06at31"]
+
+[ext_resource type="PackedScene" uid="uid://bxpopq6f1dwwp" path="res://game/paint/paint.tscn" id="1_8fcwd"]
+[ext_resource type="Script" uid="uid://c4cgnjb3osj4u" path="res://core/main/main.gd" id="1_vwfi5"]
+[ext_resource type="PackedScene" uid="uid://c45mljlg64g4a" path="res://game/letter/letter.tscn" id="2_6vymn"]
+[ext_resource type="AudioStream" uid="uid://bumkfyokqsqnh" path="res://assets/audio/sfx/paper_move.ogg" id="4_5alkf"]
+[ext_resource type="Texture2D" uid="uid://cmgghuie0s8yd" path="res://assets/art/desk.jpg" id="4_yibi5"]
+[ext_resource type="Texture2D" uid="uid://oumg6uorai10" path="res://assets/art/holder.jpg" id="5_k5wvu"]
+[ext_resource type="Texture2D" uid="uid://bpgja5fwy14ld" path="res://assets/art/title.png" id="6_81xgm"]
+[ext_resource type="AudioStream" uid="uid://2sajup447id7" path="res://assets/audio/bgm.mp3" id="7_qctb3"]
+
+[sub_resource type="Gradient" id="Gradient_yibi5"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.5019608)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kd3ar"]
+gradient = SubResource("Gradient_yibi5")
+
+[sub_resource type="Animation" id="Animation_qctb3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_81xgm"]
+resource_name = "rotat"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.08726646, 0.0, 0.08726646, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qctb3"]
+_data = {
+&"RESET": SubResource("Animation_qctb3"),
+&"rotat": SubResource("Animation_81xgm")
+}
+
+[node name="Main" type="Node" unique_id=870863525]
+script = ExtResource("1_vwfi5")
+
+[node name="Gameplay" type="Node" parent="." unique_id=2062957585]
+
+[node name="Paint" parent="Gameplay" unique_id=2136860228 instance=ExtResource("1_8fcwd")]
+unique_name_in_owner = true
+paint_color = Color(0.94509804, 0.9137255, 0.8235294, 1)
+
+[node name="LettersShadow" type="Sprite2D" parent="Gameplay" unique_id=163784816]
+unique_name_in_owner = true
+position = Vector2(345, 14.999999)
+scale = Vector2(6.5000005, 2.125)
+texture = SubResource("GradientTexture2D_kd3ar")
+
+[node name="CanvasHolderShadow" type="Sprite2D" parent="Gameplay" unique_id=430932809]
+z_index = -2
+position = Vector2(912.5, 332.5)
+scale = Vector2(7.171874, 9.265625)
+texture = SubResource("GradientTexture2D_kd3ar")
+
+[node name="DecorLettersLol" type="Node2D" parent="Gameplay" unique_id=1011511144]
+
+[node name="Letter7" parent="Gameplay/DecorLettersLol" unique_id=1746599647 instance=ExtResource("2_6vymn")]
+position = Vector2(-181.00003, 150)
+rotation = -1.6450654
+
+[node name="Letter8" parent="Gameplay/DecorLettersLol" unique_id=2143081253 instance=ExtResource("2_6vymn")]
+position = Vector2(-206.00002, 433)
+rotation = -1.8325958
+
+[node name="Letter9" parent="Gameplay/DecorLettersLol" unique_id=188485105 instance=ExtResource("2_6vymn")]
+position = Vector2(-57.000015, -212)
+rotation = -1.3089969
+
+[node name="Letter11" parent="Gameplay/DecorLettersLol" unique_id=1639317661 instance=ExtResource("2_6vymn")]
+position = Vector2(37.000008, -181.00003)
+rotation = -1.7538797
+
+[node name="Letter10" parent="Gameplay/DecorLettersLol" unique_id=371874858 instance=ExtResource("2_6vymn")]
+position = Vector2(558.00006, -253)
+rotation = -2.4276261
+
+[node name="Letter12" parent="Gameplay/DecorLettersLol" unique_id=715183829 instance=ExtResource("2_6vymn")]
+position = Vector2(410, 820)
+rotation = -0.053543247
+
+[node name="Letter6" parent="Gameplay/DecorLettersLol" unique_id=339681920 instance=ExtResource("2_6vymn")]
+position = Vector2(174, 816)
+rotation = 0.38966504
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Label5" type="Label" parent="Gameplay/DecorLettersLol" unique_id=19048556]
+offset_left = 536.00006
+offset_top = 630.0
+offset_right = 662.00006
+offset_bottom = 751.0
+rotation = -0.05185387
+theme_override_colors/font_color = Color(0, 0, 0, 0.20784314)
+theme_override_font_sizes/font_size = 20
+text = "ermmmmm"
+
+[node name="Letter13" parent="Gameplay/DecorLettersLol" unique_id=26728099 instance=ExtResource("2_6vymn")]
+position = Vector2(314.00003, 877.00006)
+rotation = -1.4851904
+
+[node name="Letter14" parent="Gameplay/DecorLettersLol" unique_id=1897750006 instance=ExtResource("2_6vymn")]
+z_index = -2
+position = Vector2(1218, -235.99994)
+rotation = -1.4851904
+
+[node name="Label" type="Label" parent="Gameplay/DecorLettersLol" unique_id=1913057855]
+offset_left = -14.0
+offset_top = 83.0
+offset_right = 112.0
+offset_bottom = 231.0
+rotation = -1.7540559
+theme_override_colors/font_color = Color(0, 0, 0, 0.2627451)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 20
+text = "
+Did you
+know?
+Christ
+loves
+you
+so true"
+
+[node name="Label2" type="Label" parent="Gameplay/DecorLettersLol" unique_id=947916680]
+offset_left = 160.00002
+offset_top = 617.00006
+offset_right = 286.0
+offset_bottom = 738.00006
+rotation = 0.08235076
+theme_override_colors/font_color = Color(0, 0, 0, 0.20784314)
+theme_override_font_sizes/font_size = 20
+text = "Dear Santa,"
+
+[node name="Label3" type="Label" parent="Gameplay/DecorLettersLol" unique_id=1469715399]
+offset_left = 623.99994
+offset_top = 39.00003
+offset_right = 749.99994
+offset_bottom = 160.00003
+rotation = -2.4172363
+theme_override_colors/font_color = Color(0, 0, 0, 0.20784314)
+theme_override_font_sizes/font_size = 20
+text = "Hi Santa"
+
+[node name="Letters" type="Node2D" parent="Gameplay" unique_id=608746456]
+unique_name_in_owner = true
+
+[node name="Letter1" parent="Gameplay/Letters" unique_id=911842195 instance=ExtResource("2_6vymn")]
+position = Vector2(344, -187)
+rotation = 1.5707964
+
+[node name="Letter2" parent="Gameplay/Letters" unique_id=1510092408 instance=ExtResource("2_6vymn")]
+position = Vector2(333, -197)
+rotation = 1.5707964
+
+[node name="Letter3" parent="Gameplay/Letters" unique_id=710508791 instance=ExtResource("2_6vymn")]
+position = Vector2(325, -208)
+rotation = 1.5707964
+
+[node name="Letter4" parent="Gameplay/Letters" unique_id=962482527 instance=ExtResource("2_6vymn")]
+position = Vector2(337, -220)
+rotation = -4.712389
+
+[node name="Letter5" parent="Gameplay/Letters" unique_id=486622518 instance=ExtResource("2_6vymn")]
+position = Vector2(366, 334)
+
+[node name="PaperSFX" type="AudioStreamPlayer2D" parent="Gameplay" unique_id=320189670]
+unique_name_in_owner = true
+stream = ExtResource("4_5alkf")
+
+[node name="MainMenuButton" type="Button" parent="Gameplay" unique_id=1300311740]
+offset_left = 20.000015
+offset_top = 554.0
+offset_right = 146.00002
+offset_bottom = 610.0
+rotation = 0.37154338
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 20
+text = "Click me for
+main menu"
+flat = true
+
+[node name="DESKKSSKSKSK" type="TextureRect" parent="Gameplay" unique_id=639256737]
+z_index = -3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_yibi5")
+metadata/_edit_lock_ = true
+
+[node name="CanvasHolder" type="TextureRect" parent="Gameplay" unique_id=334384720]
+self_modulate = Color(0.9562567, 0.6156114, 3.85046e-06, 1)
+z_index = -2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 688.0
+offset_top = 32.0
+offset_right = -16.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_k5wvu")
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Gameplay" unique_id=337782786]
+layer = 0
+
+[node name="ItemNameGuess" type="LineEdit" parent="Gameplay/CanvasLayer" unique_id=1056133278]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -432.0
+offset_top = -80.0
+offset_right = -184.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 1
+placeholder_text = "What is the name of this item?"
+alignment = 1
+
+[node name="SubmitButton" type="Button" parent="Gameplay/CanvasLayer" unique_id=353700813]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -80.0
+offset_right = -48.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "SUBMIT"
+
+[node name="MainMenu" type="CanvasLayer" parent="." unique_id=1611517191]
+unique_name_in_owner = true
+visible = false
+
+[node name="DESKKSSKSKSK" type="TextureRect" parent="MainMenu" unique_id=1896092032]
+z_index = -3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_yibi5")
+metadata/_edit_lock_ = true
+
+[node name="TitleAndStuff" type="Node2D" parent="MainMenu" unique_id=266874263]
+unique_name_in_owner = true
+position = Vector2(564, 246)
+metadata/_edit_group_ = true
+
+[node name="ShadowMaybe" type="Sprite2D" parent="MainMenu/TitleAndStuff" unique_id=1706427698]
+self_modulate = Color(0, 0, 0, 0.5019608)
+position = Vector2(0, 23.999998)
+scale = Vector2(0.50059325, 0.5005931)
+texture = ExtResource("6_81xgm")
+
+[node name="Title" type="Sprite2D" parent="MainMenu/TitleAndStuff" unique_id=293950423]
+scale = Vector2(0.50059325, 0.5005931)
+texture = ExtResource("6_81xgm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainMenu/TitleAndStuff" unique_id=1577609215]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_qctb3")
+
+[node name="Letters" type="Node2D" parent="MainMenu" unique_id=30002908]
+
+[node name="DecorLetter" parent="MainMenu/Letters" unique_id=1790384851 instance=ExtResource("2_6vymn")]
+position = Vector2(101.99999, 789.0001)
+rotation = -1.3576843
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="DecorLetter2" parent="MainMenu/Letters" unique_id=277869903 instance=ExtResource("2_6vymn")]
+position = Vector2(593, 763)
+rotation = 3.0938673
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter3" parent="MainMenu/Letters" unique_id=1986793876 instance=ExtResource("2_6vymn")]
+position = Vector2(-22, -75)
+rotation = 2.8797934
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter4" parent="MainMenu/Letters" unique_id=751567791 instance=ExtResource("2_6vymn")]
+position = Vector2(1188.0001, -126.000015)
+rotation = 2.997951
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter5" parent="MainMenu/Letters" unique_id=1878628843 instance=ExtResource("2_6vymn")]
+position = Vector2(718, -169.00002)
+rotation = 3.1590915
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter6" parent="MainMenu/Letters" unique_id=68448412 instance=ExtResource("2_6vymn")]
+position = Vector2(1274, 559)
+rotation = 3.1590915
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter7" parent="MainMenu/Letters" unique_id=634335754 instance=ExtResource("2_6vymn")]
+position = Vector2(-189.99988, 245)
+rotation = 3.1590915
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CreditsLetter" parent="MainMenu/Letters" unique_id=855808756 instance=ExtResource("2_6vymn")]
+position = Vector2(996, 780)
+rotation = -1.6135031
+
+[node name="CreditsButton" type="Button" parent="MainMenu/Letters/CreditsLetter" unique_id=839625483]
+unique_name_in_owner = true
+offset_left = 259.68463
+offset_top = -198.56487
+offset_right = 651.54535
+offset_bottom = -51.075607
+rotation = 1.5707964
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 64
+text = "CREDITS"
+flat = true
+
+[node name="OptionsLetter" parent="MainMenu/Letters" unique_id=822051658 instance=ExtResource("2_6vymn")]
+position = Vector2(570, 780.00006)
+rotation = -1.5290084
+
+[node name="OptionsButton" type="Button" parent="MainMenu/Letters/OptionsLetter" unique_id=515663764]
+unique_name_in_owner = true
+offset_left = 260.16302
+offset_top = -191.7449
+offset_right = 645.74634
+offset_bottom = -69.86478
+rotation = 1.5707964
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 64
+text = "OPTIONS"
+flat = true
+
+[node name="PlayLetter" parent="MainMenu/Letters" unique_id=437603026 instance=ExtResource("2_6vymn")]
+position = Vector2(162.99998, 780.00006)
+rotation = -1.3576843
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="PlayButton" type="Button" parent="MainMenu/Letters/PlayLetter" unique_id=1498516828]
+unique_name_in_owner = true
+offset_left = 262.56805
+offset_top = -194.01868
+offset_right = 618.93005
+offset_bottom = -74.83066
+rotation = 1.5707964
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 64
+text = "PLAY"
+flat = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=34924943]
+stream = ExtResource("7_qctb3")
+volume_db = -15.0
+autoplay = true
+
+[connection signal="pressed" from="Gameplay/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Gameplay/CanvasLayer/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="MainMenu/Letters/PlayLetter/PlayButton" to="." method="_on_play_button_pressed"]

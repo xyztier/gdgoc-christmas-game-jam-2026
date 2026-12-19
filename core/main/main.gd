@@ -1,6 +1,11 @@
 extends Node
 
 
+const INIT_LETTER_TRANSITION_POS : float = 912.0
+const MID_LETTER_TRANSITION_POS : float = 0.0
+const FINAL_LETTER_TRANSITION_POS : float = -865.0
+
+
 @export var hover_y : float = -64.0
 @export var hover_speed : float = 0.68
 
@@ -9,15 +14,17 @@ extends Node
 # Don't ask why
 var wishes_per_day : Dictionary[int, Array] = {
 	1 : [
-		preload("uid://bh1w762lmd56y"), # bread
-		preload("uid://dcdbmohhkconj"), # teddy bear
-		preload("uid://bs8btfj3op2cx"), # sword
-		preload("uid://0x1voansu1p5"), # money
 		preload("uid://bahwo88soa7ah"), # apple
+		preload("uid://dcdbmohhkconj"), # teddy bear
+		preload("uid://0x1voansu1p5"), # money
+		preload("uid://bs8btfj3op2cx"), # sword
+		preload("uid://cnfbsr31i3isq"), # eraser
 	],
 
 	2 : [
-		
+		preload("uid://bh1w762lmd56y"), # bread
+		preload("uid://c8003g0b0m180"), # mug
+		preload("uid://dkpakr60bo3t3") # crow
 	],
 
 	3 : [
@@ -37,12 +44,15 @@ var wishes_per_day : Dictionary[int, Array] = {
 	],
 
 	7 : [
-		
+		preload("uid://c8003g0b0m180"), # computer
 	],
 }
 
 var current_day : int = 0
 var wishes_today : Array = []
+
+var letter_pos : Array[Vector2] = []
+var letter_rotat : Array[float] = []
 
 var current_letter_index : int = 4
 var next_letter_index : int = 3
@@ -55,7 +65,6 @@ var next_letter_index : int = 3
 @onready var letters : Node2D = %Letters
 @onready var letters_shadow : Sprite2D = %LettersShadow
 
-
 @onready var options_button:  Button = %OptionsButton
 @onready var play_button : Button = %PlayButton
 @onready var credits_button:  Button = %CreditsButton
@@ -64,9 +73,18 @@ var next_letter_index : int = 3
 @onready var title_and_stuff : Node2D = %TitleAndStuff
 @onready var title_anim_player : AnimationPlayer = %AnimationPlayer
 
+@onready var paper_sfx : AudioStreamPlayer2D = %PaperSFX
+@onready var yay_submit_sfx : AudioStreamPlayer2D = %YaySubmitSFX
+
+@onready var black_transition : ColorRect = %BlackTransition
+@onready var letter_transition : Node2D = %LetterTransition
+
 
 func _ready() -> void:
-	submit_button.pressed.emit()
+	main_menu.show()
+	black_transition.show()
+
+	#$BGM.connect("finished", func() -> void: $BGM.play())
 
 	for b : Button in [options_button, play_button, credits_button]:
 		b.set_meta("init_gpos_y", 780.0) # MAGIC NUMBERERERERE
@@ -81,6 +99,17 @@ func _ready() -> void:
 
 	title_anim_player.get_animation("rotat").loop_mode = Animation.LOOP_LINEAR
 	title_anim_player.play("rotat")
+
+	for i : int in letters.get_child_count():
+		var letter : Letter = letters.get_child(i)
+		letter_pos.append(letter.global_position)
+		letter_rotat.append(letter.rotation_degrees)
+
+	_next_day()
+	_reset_letters()
+
+	_black_transition()
+	letter_transition.global_position.y = INIT_LETTER_TRANSITION_POS
 
 
 func _hover_button(button : Button, yes : bool) -> void:
@@ -111,35 +140,38 @@ func _hover_button(button : Button, yes : bool) -> void:
 	await tween.finished
 
 
+func _reset_letters() -> void:
+	for i : int in range(5):
+		var letter : Letter = letters.get_child(i)
+		letter.global_position = letter_pos.get(i)
+		letter.rotation_degrees = letter_rotat.get(i)
+
+
+func _next_day() -> void:
+	current_day += 1
+	wishes_today = wishes_per_day.get(current_day, [])
+
+	current_letter_index = 4
+	next_letter_index = 3
+
+	letters_shadow.self_modulate.a = 0.5
+
+	for i : int in range(5):
+		var letter : Letter = letters.get_child(i)
+		var wish : Wish = wishes_today.get(i) as Wish
+		letter.update(wish)
+
+
 func _on_submit_button_pressed() -> void:
 	# Increment day
-	if current_letter_index == 0 or wishes_today.is_empty():
-		current_day += 1
-
-		wishes_today = wishes_per_day.get(current_day, [])
-		#if letters.get_child_count() != wishes_today.size():
-			#push_error("
-				#Letter node count (%d) should be the\
-				#same as wish count today (%d)." % [
-						#letters.get_child_count(), wishes_today.size()
-					#]
-				#)
-			#return
-
-		current_letter_index = 4
-		next_letter_index = 3
-
-		letters_shadow.self_modulate.a = 0.5
-
-		for i : int in range(5):
-			var letter : Letter = letters.get_child(i)
-			var wish : Wish = wishes_today.get(i) as Wish
-			letter.update(wish)
-
+	if current_letter_index < 0 or wishes_today.is_empty():
+		await _letter_transition_part_one()
+		_next_day()
+		_reset_letters()
+		_letter_transition_part_two()
 		return
 
 	# Next letter
-
 	if item_name_guess.text == "":
 		push_warning("Add fallback for empty 'item_name_guess' text value.")
 		return
@@ -197,12 +229,61 @@ func _on_submit_button_pressed() -> void:
 	item_name_guess.text = ""
 	canvas.submit()
 
+	yay_submit_sfx.play()
+
+
+func _black_transition() -> void:
+	await get_tree().create_timer(0.68).timeout
+
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(
+		black_transition,
+		"self_modulate:a",
+		0.0,
+		2.0
+	)
+
+	await tween.finished
+	black_transition.hide()
+
+
+func _letter_transition_part_one() -> void:
+	if paper_sfx.playing:
+		paper_sfx.stop()
+
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(
+		letter_transition,
+		"global_position:y",
+		MID_LETTER_TRANSITION_POS,
+		0.25
+	)
+	await tween.finished
+	paper_sfx.pitch_scale = randf_range(0.98, 1.1)
+	paper_sfx.play()
+
+
+func _letter_transition_part_two() -> void:
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(
+		letter_transition,
+		"global_position:y",
+		FINAL_LETTER_TRANSITION_POS,
+		0.25
+	)
+	await tween.finished
+	letter_transition.global_position.y = INIT_LETTER_TRANSITION_POS
+
 
 func _on_play_button_pressed() -> void:
+	await _letter_transition_part_one()
 	main_menu.hide()
 	title_anim_player.pause()
+	_letter_transition_part_two()
 
 
 func _on_main_menu_button_pressed() -> void:
-	main_menu.show()
+	await _letter_transition_part_one()
 	title_anim_player.play()
+	main_menu.show()
+	_letter_transition_part_two()

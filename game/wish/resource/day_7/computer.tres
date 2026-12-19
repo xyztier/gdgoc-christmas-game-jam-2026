@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://c8003g0b0m180"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_v11xs"]
+
+[resource]
+script = ExtResource("1_v11xs")
+greetings = "Hello, Santa!"
+regards = "From sincerely yours truly,"
+writer = "Coolgamerkid68"
+item_names = Array[String](["Computer", "PC", "Monitor", "Setup", "Entire setup", "Flagship build", "Flagship setup", "Flagship everything", "PC build", "PC setup", "Computer build", "Computer setup", "What"])
+hint = "- AMD Ryzen 9 9950X3D
+- NVIDIA GeForce RTX 5080
+- 4TB PCIe 4.0 SSD
+- 32GB DDR5"
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"
