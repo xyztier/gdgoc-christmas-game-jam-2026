@@ -23,15 +23,6 @@ gradient = SubResource("Gradient_stln4")
 width = 32
 height = 72
 
-[sub_resource type="Gradient" id="Gradient_cmdpt"]
-offsets = PackedFloat32Array(0.9356165)
-colors = PackedColorArray(0.3563777, 0.35637775, 0.35637763, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_stln4"]
-gradient = SubResource("Gradient_cmdpt")
-width = 32
-height = 72
-
 [sub_resource type="Gradient" id="Gradient_s5w5b"]
 offsets = PackedFloat32Array(0.004109631)
 colors = PackedColorArray(0, 0, 0, 1)
@@ -97,6 +88,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+focus_mode = 0
 max_value = 10.0
 value = 1.0
 rounded = true
@@ -203,9 +195,9 @@ color = Color(1, 0.78431374, 0, 1)
 
 [node name="FillButton" type="TextureButton" parent="Ui/UiLayer/CanvasEditor/Selection" unique_id=830552939]
 layout_mode = 2
+focus_mode = 0
 toggle_mode = true
 texture_normal = SubResource("GradientTexture2D_kd3ar")
-texture_pressed = SubResource("GradientTexture2D_stln4")
 
 [node name="FillLabel" type="Label" parent="Ui/UiLayer/CanvasEditor/Selection/FillButton" unique_id=2025274555]
 unique_name_in_owner = true
@@ -226,6 +218,7 @@ theme_override_constants/separation = 8
 [node name="CanvasEraser" type="TextureButton" parent="Ui/UiLayer/CanvasEditor/Selection/Buttons" unique_id=2017625610]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_mode = 0
 texture_normal = SubResource("GradientTexture2D_2fv5t")
 texture_pressed = SubResource("GradientTexture2D_2fv5t")
 texture_hover = SubResource("GradientTexture2D_2fv5t")
@@ -241,6 +234,7 @@ vertical_alignment = 1
 [node name="CanvasClear" type="TextureButton" parent="Ui/UiLayer/CanvasEditor/Selection/Buttons" unique_id=322918522]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_mode = 0
 texture_normal = SubResource("GradientTexture2D_s5w5b")
 texture_pressed = SubResource("GradientTexture2D_s5w5b")
 texture_hover = SubResource("GradientTexture2D_s5w5b")

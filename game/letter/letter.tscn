@@ -64,7 +64,6 @@ offset_right = 151.0
 offset_bottom = 48.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "Dear Santa,"
 vertical_alignment = 1
 
 [node name="LetterHints" type="Label" parent="Text" unique_id=1592537923]
@@ -82,9 +81,6 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -4
 theme_override_font_sizes/font_size = 20
-text = "        Hints hints hints huss huss huss aaaaaaaaaaaaaa AAAAAAAAAAAAAAAAA Star light, star bright, first star I see tonight, I wish I may, I wish I might, have this wish I wish tonight
-
-Christ is King"
 autowrap_mode = 3
 
 [node name="WriterName" type="Label" parent="Text" unique_id=1232010693]
@@ -96,8 +92,5 @@ offset_right = 495.0
 offset_bottom = 368.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "Regards,
-
-Name"
 horizontal_alignment = 2
 vertical_alignment = 1

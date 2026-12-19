@@ -1,6 +1,10 @@
 extends Node
 
 
+@export var hover_y : float = -64.0
+@export var hover_speed : float = 0.68
+
+
 # Wishes at the bottom of the array is the first wish on the letters
 # Don't ask why
 var wishes_per_day : Dictionary[int, Array] = {
@@ -52,8 +56,59 @@ var next_letter_index : int = 3
 @onready var letters_shadow : Sprite2D = %LettersShadow
 
 
+@onready var options_button:  Button = %OptionsButton
+@onready var play_button : Button = %PlayButton
+@onready var credits_button:  Button = %CreditsButton
+
+@onready var main_menu : CanvasLayer = %MainMenu
+@onready var title_and_stuff : Node2D = %TitleAndStuff
+@onready var title_anim_player : AnimationPlayer = %AnimationPlayer
+
+
 func _ready() -> void:
 	submit_button.pressed.emit()
+
+	for b : Button in [options_button, play_button, credits_button]:
+		b.set_meta("init_gpos_y", 780.0) # MAGIC NUMBERERERERE
+		b.mouse_entered.connect(
+			func():
+				_hover_button(b, true)
+		)
+		b.mouse_exited.connect(
+			func():
+				_hover_button(b, false)
+		)
+
+	title_anim_player.get_animation("rotat").loop_mode = Animation.LOOP_LINEAR
+	title_anim_player.play("rotat")
+
+
+func _hover_button(button : Button, yes : bool) -> void:
+	var tween : Tween = create_tween()
+
+	match yes:
+
+		true: # Hovered
+			tween.tween_property(
+				button.get_parent(),
+				"global_position:y",
+				button.get_meta("init_gpos_y") + hover_y,
+				hover_speed
+			).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+		false: # Not hovered
+			tween.tween_property(
+				button.get_parent(),
+				"global_position:y",
+				button.get_meta("init_gpos_y"),
+				hover_speed
+			).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+	await tween.finished
 
 
 func _on_submit_button_pressed() -> void:
@@ -141,3 +196,13 @@ func _on_submit_button_pressed() -> void:
 
 	item_name_guess.text = ""
 	canvas.submit()
+
+
+func _on_play_button_pressed() -> void:
+	main_menu.hide()
+	title_anim_player.pause()
+
+
+func _on_main_menu_button_pressed() -> void:
+	main_menu.show()
+	title_anim_player.play()
