@@ -1,5 +1,5 @@
 @tool
-extends Sprite2D
+extends Node2D
 
 
 ## Credits:
@@ -13,7 +13,7 @@ extends Sprite2D
 @export var canvas_size : Vector2i = Vector2i(384, 384) :
 	set(value):
 		canvas_size = value
-		_update_canvas()
+		update_canvas()
 @export var brush_size : int = 1
 
 
@@ -23,6 +23,7 @@ var bucket_fill : bool = false
 
 @onready var colors : GridContainer = %Colors
 @onready var brush_size_slider : HSlider = %SizeSlider
+@onready var canvas : Sprite2D = %Canvas
 
 
 func _ready() -> void:
@@ -37,23 +38,25 @@ func _ready() -> void:
 		)
 
 	brush_size_slider.value = brush_size
-	_update_canvas()
+	update_canvas()
 
 
 func _input(event : InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.is_pressed() and not event.is_echo() and \
 		event.button_index == MOUSE_BUTTON_LEFT:
-			var local_pos : Vector2 = to_local(event.position)
-			var image_pos : Vector2 = local_pos - offset + (get_rect().size / 2.0)
+			var local_pos : Vector2 = canvas.to_local(event.position)
+			var image_pos : Vector2 =\
+				local_pos - canvas.offset + (canvas.get_rect().size / 2.0)
 
 			_paint(image_pos)
-			texture.update(image)
+			canvas.texture.update(image)
 
 	elif event is InputEventMouseMotion:
 		if event.button_mask == MOUSE_BUTTON_LEFT:
-			var local_pos : Vector2 = to_local(event.position)
-			var image_pos : Vector2 = local_pos - offset + (get_rect().size / 2.0)
+			var local_pos : Vector2 = canvas.to_local(event.position)
+			var image_pos : Vector2 =\
+				local_pos - canvas.offset + (canvas.get_rect().size / 2.0)
 
 			# I have no idea how this part works,
 			# but the tutorial said it makes the brushwork cleaner
@@ -64,7 +67,7 @@ func _input(event : InputEvent) -> void:
 				for i : int in num:
 					image_pos = image_pos.move_toward(target_pos, 1.0)
 					_paint(image_pos)
-			texture.update(image)
+			canvas.texture.update(image)
 
 
 func _paint(pos : Vector2) -> void:
@@ -115,13 +118,6 @@ func _paint(pos : Vector2) -> void:
 			image.set_pixelv(current_pos, paint_color)
 
 
-func _update_canvas() -> void:
-	image = Image.create_empty(
-			canvas_size.x, canvas_size.y, false, Image.FORMAT_RGBA8)
-	image.fill(background)
-	texture = ImageTexture.create_from_image(image)
-
-
 func _in_canvas_bounds(pos : Vector2i) -> bool:
 	return (
 		0 <= pos.x and pos.x < canvas_size.x and
@@ -129,12 +125,37 @@ func _in_canvas_bounds(pos : Vector2i) -> bool:
 	)
 
 
+func update_canvas() -> void:
+	image = Image.create_empty(
+			canvas_size.x, canvas_size.y, false, Image.FORMAT_RGBA8)
+	image.fill(background)
+	canvas.texture = ImageTexture.create_from_image(image)
+
+
+func submit() -> void:
+	var paper : Sprite2D = Sprite2D.new()
+	paper.global_position = canvas.global_position
+	paper.z_index = 1
+	paper.texture = ImageTexture.create_from_image(image)
+	add_child(paper)
+	update_canvas() # Clear
+
+	# Cool anim
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(
+		paper,
+		"global_position:y",
+		paper.global_position.y + 575.0,
+		1.5
+	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+
+
 func _on_canvas_eraser_pressed() -> void:
 	paint_color = background
 
 
 func _on_canvas_clear_pressed() -> void:
-	_update_canvas()
+	update_canvas()
 
 
 func _on_brush_size_value_changed(value : float) -> void:
