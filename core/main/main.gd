@@ -62,14 +62,14 @@ func _on_submit_button_pressed() -> void:
 		current_day += 1
 
 		wishes_today = wishes_per_day.get(current_day, [])
-		if letters.get_child_count() != wishes_today.size():
-			push_error("
-				Letter node count (%d) should be the\
-				same as wish count today (%d)." % [
-						letters.get_child_count(), wishes_today.size()
-					]
-				)
-			return
+		#if letters.get_child_count() != wishes_today.size():
+			#push_error("
+				#Letter node count (%d) should be the\
+				#same as wish count today (%d)." % [
+						#letters.get_child_count(), wishes_today.size()
+					#]
+				#)
+			#return
 
 		current_letter_index = 4
 		next_letter_index = 3
@@ -123,7 +123,7 @@ func _on_submit_button_pressed() -> void:
 	tween.tween_property(
 		current_letter,
 		"global_position:y",
-		current_letter.global_position.y + 550.0, # Wow magic number
+		1500, # Wow magic number
 		1.5, # seconds
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
@@ -137,11 +137,7 @@ func _on_submit_button_pressed() -> void:
 
 	wishes_today.remove_at(current_letter_index)
 	current_letter_index = max(0, current_letter_index - 1)
+	next_letter_index = current_letter_index - 1
 
 	item_name_guess.text = ""
 	canvas.submit()
-
-	next_letter_index = current_letter_index - 1
-	if next_letter_index < 0:
-		print("Yes")
-		return
