@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://biiosi3s1u0sh"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_nbdvi"]
+
+[resource]
+script = ExtResource("1_nbdvi")
+greetings = "Dear Santa,"
+regards = "From,"
+writer = "Yuki Lily"
+item_names = Array[String](["Ukelele", "Small guitar"])
+hint = "I wish for that one instrument that looks like a peanut. It has a long, upside-down hat, with four strings connected from the very top of the hat to the bottom of the peanut."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

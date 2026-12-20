@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://cbgomeovql0x2"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_jtt8o"]
+
+[resource]
+script = ExtResource("1_jtt8o")
+greetings = "Dear Santa,"
+regards = "Regards,"
+writer = "Mike"
+item_names = Array[String](["Microphone", "Mic", "Micro phone", "Mike", "Mikerophone", "Mikero phone"])
+hint = "What I want for Christmas is a thick, black stick for a handle and a silver ball connected to the top of the stick. The ball has holes. The bottom of the stick has a long wire that leads to a box that makes sounds."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

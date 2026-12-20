@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://dqd8dodx38af7"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_ixo7d"]
+
+[resource]
+script = ExtResource("1_ixo7d")
+greetings = "Dear Santa,"
+regards = "Your biggest fan,"
+writer = "Police Officer"
+item_names = Array[String](["Gun", "Handgun", "Pistol", "Hand gun"])
+hint = "I wish for something that looks like an L but rotated 90-degrees to the right. There's 1/4th of a ring popping out from where the lines of the L intersect. I need this for my job."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

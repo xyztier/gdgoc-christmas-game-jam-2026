@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_epf1d")
-greetings = "To Santa:"
+greetings = "Dear Santa,"
 regards = "Sincerely,"
 writer = "Ihsan"
 item_names = Array[String](["Apple", "Red apple", "Appl", "Aple", "Red aple", "Red appl"])

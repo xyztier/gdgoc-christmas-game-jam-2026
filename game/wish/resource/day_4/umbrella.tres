@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://cdyqlbljes7ro"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_72qai"]
+
+[resource]
+script = ExtResource("1_72qai")
+greetings = "Dear Santa,"
+regards = "Sincerely yours,"
+writer = "Arli"
+item_names = Array[String](["Umbrella", "Parasol"])
+hint = "What I want for Christmas is a sphere, but the bottom half is a stick connected to the sphere's center that curves into the letter 'U' at the tip. Works great in rainy and sunny seasons."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

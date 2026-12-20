@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_v11xs")
-greetings = "Hello, Santa!"
+greetings = "Dear Santa,"
 regards = "From sincerely yours truly,"
 writer = "Coolgamerkid68"
 item_names = Array[String](["Computer", "PC", "Monitor", "Setup", "Entire setup", "Flagship build", "Flagship setup", "Flagship everything", "PC build", "PC setup", "Computer build", "Computer setup", "What"])

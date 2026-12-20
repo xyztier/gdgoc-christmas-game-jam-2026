@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_et0lg")
-greetings = "To my dearest friend Saint Nicholas,"
+greetings = "Dear Santa,"
 regards = "Yours truly,"
 writer = "Benjamin"
 item_names = Array[String](["Money", "Cash", "Moolah", "Paldo", "Moneh"])

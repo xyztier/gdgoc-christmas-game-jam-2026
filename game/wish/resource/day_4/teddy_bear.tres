@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_42jcm")
-greetings = "Hello, Santa!"
+greetings = "Dear Santa,"
 regards = "Sincerely yours,"
 writer = "William"
 item_names = Array[String](["Bear", "Teddy Bear", "Bear plush", "Cute and furry brown beast", "Freddy Fazbear", "Freddy", "Ar ar ar ar ar", "Plush", "Stuffed bear", "Stuffed animal", "Animal plush", "Stuffed plush", "Fazbear"])

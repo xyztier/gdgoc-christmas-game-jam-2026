@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://c6sfhc4cfscx0"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_yw0ax"]
+
+[resource]
+script = ExtResource("1_yw0ax")
+greetings = "Dear Santa,"
+regards = "By:"
+writer = "Guy that needs tools"
+item_names = Array[String](["Pliers", "Plier"])
+hint = "Give me two sticks that curve slightly out from the center. Each stick is holding a metal part. Both sticks are connected to a pivot that links through the metal parts. At the tip of the metal parts is a flat area meant for gripping, and under that area are sharp edges meant for cutting."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

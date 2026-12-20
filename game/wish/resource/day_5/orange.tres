@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://y81el675odpg"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_rgx2y"]
+
+[resource]
+script = ExtResource("1_rgx2y")
+greetings = "Dear Santa,"
+writer = "Annoying"
+item_names = Array[String](["Orange"])
+hint = "Small orange circle."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

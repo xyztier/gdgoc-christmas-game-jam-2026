@@ -4,11 +4,9 @@
 
 [resource]
 script = ExtResource("1_3ca2t")
-greetings = "To Santa:"
+greetings = "Dear Santa,"
 regards = "Sincerely,"
 writer = "Geopelia"
 item_names = Array[String](["Crow"])
-hint = "Infinite salutations!
-
-Can I have a bird? Those smart ones that are as dark as the night sky. A group of them is called a \"death\" or \"murder\" or whatever?"
+hint = "Can I have a bird? Those smart ones that are as dark as the night sky. A group of them is called a \"murder\" or whatever?"
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

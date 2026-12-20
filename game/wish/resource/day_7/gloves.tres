@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://dk44glib2i1s6"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_tu11x"]
+
+[resource]
+script = ExtResource("1_tu11x")
+greetings = "Dear Santa,"
+writer = "ZTIER"
+item_names = Array[String](["Gloves", "Glove", "Pair of gloves", "Hand", "Hands"])
+hint = "Draw a square. Then draw four tubes next to each other on top of the square. The first three tubes are of roughly the same length, while the fourth tube is half as long. On the side opposite of the short tube, draw another tube of the same short length. Finally, at the bottom side of the square, draw a rectangle of the same width as the square and as long as two squares. Color it anything you'd like."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wish" format=3 uid="uid://ca6a3fm47jvkn"]
+
+[ext_resource type="Script" uid="uid://bfaqkhwnijdd8" path="res://game/wish/wish.gd" id="1_j0p0q"]
+
+[resource]
+script = ExtResource("1_j0p0q")
+greetings = "Dear Santa,"
+regards = "By:"
+writer = "Guy that needs tools"
+item_names = Array[String](["Hammer", "Mallet"])
+hint = "Give me a thick wooden stick with a metal head. The metal head has a flat, blunt circle on one side and two sharp pointy things on the other side."
+metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

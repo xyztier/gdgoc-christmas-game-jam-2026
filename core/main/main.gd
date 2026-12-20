@@ -5,6 +5,16 @@ const INIT_LETTER_TRANSITION_POS : float = 912.0
 const MID_LETTER_TRANSITION_POS : float = 0.0
 const FINAL_LETTER_TRANSITION_POS : float = -865.0
 
+const DAYS : Dictionary[int, String] = {
+	0 : "7 days til Christmas",
+	1 : "6 days til Christmas",
+	2 : "5 days til Christmas",
+	3 : "4 days til Christmas",
+	4 : "3 days til Christmas...",
+	5 : "2 days til Christmas...",
+	6 : "Tomorrow is Christmas!!!",
+}
+
 
 @export var hover_y : float = -64.0
 @export var hover_speed : float = 0.68
@@ -15,36 +25,58 @@ const FINAL_LETTER_TRANSITION_POS : float = -865.0
 var wishes_per_day : Dictionary[int, Array] = {
 	1 : [
 		preload("uid://bahwo88soa7ah"), # apple
-		preload("uid://dcdbmohhkconj"), # teddy bear
 		preload("uid://0x1voansu1p5"), # money
 		preload("uid://bs8btfj3op2cx"), # sword
+		preload("uid://c4ftrf2crdel5"), # banana
 		preload("uid://cnfbsr31i3isq"), # eraser
 	],
 
 	2 : [
 		preload("uid://bh1w762lmd56y"), # bread
-		preload("uid://c8003g0b0m180"), # mug
-		preload("uid://dkpakr60bo3t3") # crow
+		preload("uid://biiosi3s1u0sh"), # ukelele
+		preload("uid://47kf2vwwqscu"), # mug
+		preload("uid://dkpakr60bo3t3"), # crow
+		preload("uid://p5ilx0nlai34"), # watch
 	],
 
 	3 : [
-		
+		preload("uid://dugglocl1de5t"), # Christmas tree
+		preload("uid://bfax5fmsjskv5"), # book
+		preload("uid://b0sc28tadnr51"), # toothbrush
+		preload("uid://dqd8dodx38af7"), # gun
+		preload("uid://dg0qfosb43er5"), # bell
 	],
 
 	4 : [
-		
+		preload("uid://bafljm335ufd2"), # keypad phone
+		preload("uid://dcdbmohhkconj"), # teddy bear
+		preload("uid://cdyqlbljes7ro"), # umbrella
+		preload("uid://c5pvbyoh50vyt"), # candy cane
+		preload("uid://cykulv603tgbq"), # shirt
 	],
 
 	5 : [
-		
+		preload("uid://y81el675odpg"), # orange
+		preload("uid://cbgomeovql0x2"), # microphone
+		preload("uid://b8gjqylnobuow"), # wrench
+		preload("uid://cc7dpp10qlv7c"), # boombox
+		preload("uid://dp4ahjiftagxs"), # bucket
 	],
 
 	6 : [
-		
+		preload("uid://l4cfln6qshs4"), # binoculars
+		preload("uid://c0xnjt6pt1tl7"), # flashlight
+		preload("uid://ca6a3fm47jvkn"), # hammer
+		preload("uid://dyfy0vg34wnvx"), # giraffe
+		preload("uid://bh4jmnrmlj28a"), # scissors
 	],
 
 	7 : [
+		preload("uid://brtptmlovlqnw"), # coffin
+		preload("uid://dk44glib2i1s6"), # gloves (or hands?)
 		preload("uid://c8003g0b0m180"), # computer
+		preload("uid://d4fn4jljoxi0h"), # car
+		preload("uid://c6sfhc4cfscx0"), # pliers
 	],
 }
 
@@ -70,19 +102,24 @@ var next_letter_index : int = 3
 @onready var credits_button:  Button = %CreditsButton
 
 @onready var main_menu : CanvasLayer = %MainMenu
-@onready var title_and_stuff : Node2D = %TitleAndStuff
-@onready var title_anim_player : AnimationPlayer = %AnimationPlayer
 
 @onready var paper_sfx : AudioStreamPlayer2D = %PaperSFX
 @onready var yay_submit_sfx : AudioStreamPlayer2D = %YaySubmitSFX
+@onready var applause_sfx : AudioStreamPlayer2D = %ApplauseSFX
+@onready var vine_boom_sfx : AudioStreamPlayer2D = %VineBoomSFX
 
 @onready var black_transition : ColorRect = %BlackTransition
 @onready var letter_transition : Node2D = %LetterTransition
+@onready var happy_happy_cat : AnimatedSprite2D = %HappyHappyCat
+
+@onready var days_til_christmas : Label = %DaysTilChristmas
 
 
 func _ready() -> void:
 	main_menu.show()
 	black_transition.show()
+	happy_happy_cat.hide()
+	days_til_christmas.hide()
 
 	#$BGM.connect("finished", func() -> void: $BGM.play())
 
@@ -96,9 +133,6 @@ func _ready() -> void:
 			func():
 				_hover_button(b, false)
 		)
-
-	title_anim_player.get_animation("rotat").loop_mode = Animation.LOOP_LINEAR
-	title_anim_player.play("rotat")
 
 	for i : int in letters.get_child_count():
 		var letter : Letter = letters.get_child(i)
@@ -149,6 +183,11 @@ func _reset_letters() -> void:
 
 func _next_day() -> void:
 	current_day += 1
+
+	if current_day > 7:
+		print("YAYAYAY")
+		return
+
 	wishes_today = wishes_per_day.get(current_day, [])
 
 	current_letter_index = 4
@@ -164,7 +203,8 @@ func _next_day() -> void:
 
 func _on_submit_button_pressed() -> void:
 	# Increment day
-	if current_letter_index < 0 or wishes_today.is_empty():
+	# ^^^ (NOT ACTUALLY, go to end of function to see real increment day, maybe)
+	if current_letter_index == -1 or wishes_today.is_empty():
 		await _letter_transition_part_one()
 		_next_day()
 		_reset_letters()
@@ -190,11 +230,11 @@ func _on_submit_button_pressed() -> void:
 	var next_letter : Letter = letters.get_child(next_letter_index)
 
 	# Cool next letter go down anim
-	if next_letter:
+	if next_letter and next_letter_index != -1:
 		tween.tween_property(
 			next_letter,
 			"global_position",
-			current_letter.global_position, # Wow magic number
+			current_letter.global_position,
 			1.5, # seconds
 		).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
@@ -202,7 +242,7 @@ func _on_submit_button_pressed() -> void:
 		tween.tween_property(
 			next_letter,
 			"rotation_degrees",
-			current_letter.rotation_degrees, # Wow magic number
+			current_letter.rotation_degrees,
 			1.5, # seconds
 		).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
@@ -223,16 +263,50 @@ func _on_submit_button_pressed() -> void:
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
 	wishes_today.remove_at(current_letter_index)
-	current_letter_index = max(0, current_letter_index - 1)
-	next_letter_index = current_letter_index - 1
+	current_letter_index -= 1
+	next_letter_index -= 1
 
 	item_name_guess.text = ""
 	canvas.submit()
 
 	yay_submit_sfx.play()
 
+	if next_letter_index == -2:
+		submit_button.disabled = true
+		await get_tree().create_timer(2.0).timeout
+
+		happy_happy_cat.frame = 0
+		happy_happy_cat.show()
+		happy_happy_cat.play("happy")
+		applause_sfx.play()
+
+		await get_tree().create_timer(2.5).timeout
+
+		black_transition.self_modulate.a = 1.0
+		days_til_christmas.text = DAYS.get(current_day, "YAYYYYY!!!\nYou win I think")
+		black_transition.show()
+		days_til_christmas.show()
+		$"BGM".stream_paused = true
+		happy_happy_cat.hide()
+		applause_sfx.stop()
+		happy_happy_cat.pause()
+		vine_boom_sfx.play()
+
+		await get_tree().create_timer(3.0).timeout
+
+		_next_day()
+		_reset_letters()
+
+		await _letter_transition_part_one()
+		$"BGM".stream_paused = false
+		days_til_christmas.hide()
+		black_transition.hide()
+		_letter_transition_part_two()
+		submit_button.disabled = false
+
 
 func _black_transition() -> void:
+	black_transition.mouse_filter = Control.MOUSE_FILTER_PASS
 	await get_tree().create_timer(0.68).timeout
 
 	var tween : Tween = get_tree().create_tween()
@@ -245,6 +319,7 @@ func _black_transition() -> void:
 
 	await tween.finished
 	black_transition.hide()
+	black_transition.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _letter_transition_part_one() -> void:
@@ -276,14 +351,30 @@ func _letter_transition_part_two() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	await _letter_transition_part_one()
-	main_menu.hide()
-	title_anim_player.pause()
-	_letter_transition_part_two()
+	if current_day == 0:
+		black_transition.self_modulate.a = 1.0
+		days_til_christmas.text = DAYS.get(current_day, "7 days til Christmas")
+		black_transition.show()
+		days_til_christmas.show()
+
+		main_menu.hide()
+
+		await get_tree().create_timer(3.0).timeout
+
+		await _letter_transition_part_one()
+
+		days_til_christmas.hide()
+		black_transition.hide()
+
+		_letter_transition_part_two()
+
+	else:
+		await _letter_transition_part_one()
+		main_menu.hide()
+		_letter_transition_part_two()
 
 
 func _on_main_menu_button_pressed() -> void:
 	await _letter_transition_part_one()
-	title_anim_player.play()
 	main_menu.show()
 	_letter_transition_part_two()
