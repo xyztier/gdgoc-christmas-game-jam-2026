@@ -25,6 +25,7 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://assets/": "teal",
 "res://core/": "pink",
+"res://exports/": "gray",
 "res://game/": "orange"
 }
 

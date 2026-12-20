@@ -1141,8 +1141,27 @@ unique_name_in_owner = true
 wait_time = 1.5
 one_shot = true
 
+[node name="DrawHereLabel" type="Label" parent="Gameplay" unique_id=1689974687]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 254.0
+offset_top = 7.0
+offset_right = 426.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_v0ilk")
+theme_override_font_sizes/font_size = 32
+text = "Draw here!"
+horizontal_alignment = 1
+
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1611517191]
 unique_name_in_owner = true
+visible = false
 
 [node name="DESKKSSKSKSK" type="TextureRect" parent="MainMenu" unique_id=1896092032]
 z_index = -3
