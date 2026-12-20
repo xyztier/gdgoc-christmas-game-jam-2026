@@ -96,6 +96,14 @@ var images : Array[Image] = []
 
 var total_correct : int = 0
 
+var options_opened : bool = false
+var credits_opened : bool = false
+
+var credits_init_pos : Vector2 = Vector2.ZERO
+var options_init_pos : Vector2 = Vector2.ZERO
+
+var screen_center_pos : Vector2 = Vector2.ZERO
+
 
 @onready var canvas : Canvas = %Paint
 @onready var item_name_guess : LineEdit = %ItemNameGuess
@@ -131,6 +139,9 @@ var total_correct : int = 0
 @onready var end_screen_letter : Node2D = %EndScreenLetter
 @onready var drawing_grid : GridContainer = %DrawingGrid
 
+@onready var options_letter : Letter = %OptionsLetter
+@onready var credits_letter : Letter = %CreditsLetter
+
 
 func _ready() -> void:
 	main_menu.show()
@@ -139,10 +150,15 @@ func _ready() -> void:
 	happy_happy_cat.hide()
 	days_til_christmas.hide()
 
+	screen_center_pos = get_viewport().get_visible_rect().size / 2.0
+
 	#$BGM.connect("finished", func() -> void: $BGM.play())
 
+	credits_init_pos = credits_letter.global_position
+	options_init_pos = options_letter.global_position
+
 	for b : Button in [options_button, play_button, credits_button]:
-		b.set_meta("init_gpos_y", 780.0) # MAGIC NUMBERERERERE
+		b.set_meta("init_gpos", Vector2(b.global_position.x, 780.0)) # MAGIC NUMBER
 		b.mouse_entered.connect(
 			func():
 				_hover_button(b, true)
@@ -166,6 +182,13 @@ func _ready() -> void:
 
 
 func _hover_button(button : Button, yes : bool) -> void:
+	if button == credits_button and credits_opened:
+		print("returned1")
+		return
+	elif button == options_button and options_opened:
+		print("returned2")
+		return
+
 	var tween : Tween = create_tween()
 
 	match yes:
@@ -174,7 +197,7 @@ func _hover_button(button : Button, yes : bool) -> void:
 			tween.tween_property(
 				button.get_parent(),
 				"global_position:y",
-				button.get_meta("init_gpos_y") + hover_y,
+				(button.get_meta("init_gpos") as Vector2).y + hover_y,
 				hover_speed
 			).set_trans(
 				Tween.TRANS_EXPO).set_ease(
@@ -184,7 +207,7 @@ func _hover_button(button : Button, yes : bool) -> void:
 			tween.tween_property(
 				button.get_parent(),
 				"global_position:y",
-				button.get_meta("init_gpos_y"),
+				(button.get_meta("init_gpos") as Vector2).y,
 				hover_speed
 			).set_trans(
 				Tween.TRANS_EXPO).set_ease(
@@ -445,3 +468,88 @@ func _on_close_drawing_button_pressed() -> void:
 	end_screen_letter.show()
 	drawings.hide()
 	_letter_transition_part_two()
+
+
+func _on_options_button_pressed() -> void:
+	var tween : Tween = get_tree().create_tween().set_parallel(true)
+
+	if credits_opened:
+		
+		tween.tween_property(
+			credits_letter,
+			"global_position",
+			credits_init_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+	if not options_opened:
+		options_opened = true
+
+		tween.tween_property(
+			options_letter,
+			"global_position",
+			screen_center_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+	else: # options opened
+		options_opened = false
+
+		tween.tween_property(
+			options_letter,
+			"global_position",
+			options_init_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+
+func _on_credits_button_pressed() -> void:
+	var tween : Tween = get_tree().create_tween().set_parallel(true)
+
+	if options_opened:
+		
+		tween.tween_property(
+			options_letter,
+			"global_position",
+			options_init_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+	if not credits_opened:
+		credits_opened = true
+
+		tween.tween_property(
+			credits_letter,
+			"global_position",
+			screen_center_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+	else: # credits opened
+		credits_opened = false
+
+		tween.tween_property(
+			credits_letter,
+			"global_position",
+			credits_init_pos,
+			0.25
+		).set_trans(
+				Tween.TRANS_EXPO).set_ease(
+					Tween.EASE_OUT)
+
+
+func _on_volume_slider_value_changed(value : float) -> void:
+	if value <= -7.0:
+		AudioServer.set_bus_volume_db(0, -100.0)
+	else:
+		AudioServer.set_bus_volume_db(0, value)

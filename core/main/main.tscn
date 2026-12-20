@@ -1143,7 +1143,6 @@ one_shot = true
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1611517191]
 unique_name_in_owner = true
-visible = false
 
 [node name="DESKKSSKSKSK" type="TextureRect" parent="MainMenu" unique_id=1896092032]
 z_index = -3
@@ -1226,7 +1225,79 @@ position = Vector2(-189.99988, 245)
 rotation = 3.1590915
 scale = Vector2(0.99999994, 0.99999994)
 
+[node name="OptionsLetter" parent="MainMenu/Letters" unique_id=822051658 instance=ExtResource("2_6vymn")]
+unique_name_in_owner = true
+position = Vector2(576, 786)
+rotation = -1.5290084
+
+[node name="OptionsButton" type="Button" parent="MainMenu/Letters/OptionsLetter" unique_id=515663764]
+unique_name_in_owner = true
+offset_left = 260.16302
+offset_top = -191.7449
+offset_right = 645.74634
+offset_bottom = 11.315704
+rotation = 1.5707964
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_font_sizes/font_size = 64
+flat = true
+
+[node name="Label" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=1094523770]
+offset_left = 219.03165
+offset_top = -195.32074
+offset_right = 610.8924
+offset_bottom = -26.476135
+rotation = 1.5707964
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("10_v0ilk")
+theme_override_font_sizes/font_size = 80
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=60462318]
+offset_left = 105.75409
+offset_top = -205.34119
+offset_right = 513.3031
+offset_bottom = -107.439514
+rotation = 1.5707964
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("9_v0ilk")
+theme_override_font_sizes/font_size = 32
+text = "Master Volume"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="MainMenu/Letters/OptionsLetter" unique_id=470536301]
+offset_left = 59.75959
+offset_top = -150.62799
+offset_right = 353.6106
+offset_bottom = -121.38324
+rotation = 1.5707964
+min_value = -7.0
+max_value = 7.0
+step = 0.1
+
+[node name="Label3" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=1454646825]
+offset_left = -110.39148
+offset_top = -204.31067
+offset_right = 297.15753
+offset_bottom = -106.409
+rotation = 1.5707964
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -8
+theme_override_fonts/font = ExtResource("9_v0ilk")
+theme_override_font_sizes/font_size = 32
+text = "Uhhh yeah that's all
+I could think of"
+horizontal_alignment = 1
+
 [node name="CreditsLetter" parent="MainMenu/Letters" unique_id=855808756 instance=ExtResource("2_6vymn")]
+unique_name_in_owner = true
 position = Vector2(996, 780)
 rotation = -1.6135031
 
@@ -1235,7 +1306,7 @@ unique_name_in_owner = true
 offset_left = 259.68463
 offset_top = -198.56487
 offset_right = 651.54535
-offset_bottom = 249.07704
+offset_bottom = -46.50383
 rotation = 1.5707964
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -1257,35 +1328,26 @@ theme_override_font_sizes/font_size = 80
 text = "CREDITS"
 horizontal_alignment = 1
 
-[node name="OptionsLetter" parent="MainMenu/Letters" unique_id=822051658 instance=ExtResource("2_6vymn")]
-position = Vector2(576, 786)
-rotation = -1.5290084
-
-[node name="OptionsButton" type="Button" parent="MainMenu/Letters/OptionsLetter" unique_id=515663764]
-unique_name_in_owner = true
-offset_left = 260.16302
-offset_top = -191.7449
-offset_right = 645.74634
-offset_bottom = 322.61832
-rotation = 1.5707964
-focus_mode = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_constants/line_spacing = -8
-theme_override_font_sizes/font_size = 64
-flat = true
-
-[node name="Label" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=1094523770]
-offset_left = 219.03165
-offset_top = -195.32074
-offset_right = 610.8924
-offset_bottom = -105.77429
+[node name="Label2" type="Label" parent="MainMenu/Letters/CreditsLetter" unique_id=64480123]
+offset_left = 129.8584
+offset_top = -203.34644
+offset_right = 537.4074
+offset_bottom = -105.44476
 rotation = 1.5707964
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = -8
-theme_override_fonts/font = ExtResource("10_v0ilk")
-theme_override_font_sizes/font_size = 80
-text = "OPTIONS"
+theme_override_fonts/font = ExtResource("9_v0ilk")
+theme_override_font_sizes/font_size = 32
+text = "DEVELOPER & DESIGNER:
+ZTIER
+
+This game is open-source!
+Check the itch.io page for
+the link.
+
+Attributions are on
+the GitHub repo :)"
 horizontal_alignment = 1
 
 [node name="PlayLetter" parent="MainMenu/Letters" unique_id=437603026 instance=ExtResource("2_6vymn")]
@@ -1340,6 +1402,7 @@ texture = ExtResource("9_xwlw8")
 
 [node name="EndScreen" type="CanvasLayer" parent="." unique_id=983762802]
 unique_name_in_owner = true
+visible = false
 
 [node name="DESKKSSKSKSK" type="TextureRect" parent="EndScreen" unique_id=1149921282]
 z_index = -3
@@ -1746,6 +1809,9 @@ autoplay = true
 
 [connection signal="pressed" from="Gameplay/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="Gameplay/CanvasLayer/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="MainMenu/Letters/OptionsLetter/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="value_changed" from="MainMenu/Letters/OptionsLetter/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="pressed" from="MainMenu/Letters/CreditsLetter/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MainMenu/Letters/PlayLetter/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="EndScreen/EndScreenLetter/Letter/CheckDrawingButton" to="." method="_on_check_drawing_button_pressed"]
 [connection signal="pressed" from="EndScreen/Drawings/MarginContainer/HBoxContainer/CloseDrawingButton" to="." method="_on_close_drawing_button_pressed"]
