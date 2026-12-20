@@ -8,5 +8,5 @@ greetings = "Dear Santa,"
 regards = "From:"
 writer = "Tee Surt"
 item_names = Array[String](["T shirt", "T-shirt", "Tee shirt", "Tee-shirt", "Shirt", "Tee"])
-hint = "Give me a rectangle that is slightly taller than it is wide. Put some small squares poking out from the top left and top right of the rectangle, and U at the top center of the rectangle."
+hint = "Give me a rectangle that is slightly taller than it is wide. Put some small squares poking out from the top left and top right of the rectangle, and a letter 'U' at the top center of the rectangle."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

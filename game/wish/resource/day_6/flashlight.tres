@@ -7,6 +7,6 @@ script = ExtResource("1_rb0t5")
 greetings = "Dear Santa,"
 regards = "From,"
 writer = "Prash Ryte"
-item_names = Array[String](["Flashlight", "Flash light"])
+item_names = Array[String](["Flashlight", "Flash light", "Torch"])
 hint = "I want a tall stick with an on/off switch. The tip of the stick is glass, and I think there's a light source inside the glass."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

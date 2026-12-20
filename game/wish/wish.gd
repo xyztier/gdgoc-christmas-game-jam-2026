@@ -21,18 +21,12 @@ const WRITERS : Array[String] = [
 @export_multiline var hint : String = ""
 
 
-## Name and icon of the item,
-## as guessed and drawn by the player.
-var player_name : String = ""
-var player_icon : Texture2D = null
-
-
-func is_correct() -> bool:
+func is_correct(name_guess : String) -> bool:
 	if item_names.is_empty():
 		push_error("Wish 'item_names' array is empty.")
-		return true
+		return false
 
 	for name : String in item_names:
-		if name.to_lower() == player_name.to_lower():
+		if name.to_lower() == name_guess.to_lower():
 			return true
 	return false

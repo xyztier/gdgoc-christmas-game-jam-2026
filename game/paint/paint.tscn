@@ -42,7 +42,6 @@ fill_to = Vector2(0, 1)
 
 [node name="Paint" type="Node2D" unique_id=880164335]
 script = ExtResource("1_s5w5b")
-paint_color = Color(1, 0, 0, 1)
 
 [node name="Canvas" type="Sprite2D" parent="." unique_id=1699250503]
 unique_name_in_owner = true

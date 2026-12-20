@@ -7,6 +7,6 @@ script = ExtResource("1_35g3h")
 greetings = "Dear Santa,"
 regards = "Dear,"
 writer = "Monkey"
-item_names = Array[String](["Sword", "Long dagger", "Long knife", "Very very very long knife with a big handle"])
+item_names = Array[String](["banana"])
 hint = "Me want edible yellow stick that curve small bit."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

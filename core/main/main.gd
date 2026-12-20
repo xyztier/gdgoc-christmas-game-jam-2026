@@ -5,6 +5,9 @@ const INIT_LETTER_TRANSITION_POS : float = 912.0
 const MID_LETTER_TRANSITION_POS : float = 0.0
 const FINAL_LETTER_TRANSITION_POS : float = -865.0
 
+const TOTAL_WISHES : int = 35 # okay
+
+
 const DAYS : Dictionary[int, String] = {
 	0 : "7 days til Christmas",
 	1 : "6 days til Christmas",
@@ -89,8 +92,12 @@ var letter_rotat : Array[float] = []
 var current_letter_index : int = 4
 var next_letter_index : int = 3
 
+var images : Array[Image] = []
 
-@onready var canvas : Node2D = %Paint
+var total_correct : int = 0
+
+
+@onready var canvas : Canvas = %Paint
 @onready var item_name_guess : LineEdit = %ItemNameGuess
 @onready var submit_button : Button = %SubmitButton
 
@@ -113,11 +120,22 @@ var next_letter_index : int = 3
 @onready var happy_happy_cat : AnimatedSprite2D = %HappyHappyCat
 
 @onready var days_til_christmas : Label = %DaysTilChristmas
+@onready var main_menu_button : Button = %MainMenuButton
+
+@onready var empty_name_prompt : ColorRect = %EmptyNamePrompt
+@onready var empty_name_timer : Timer = %EmptyNameTimer
+
+@onready var accuracy_label : Label = %AccuracyLabel
+@onready var end_screen : CanvasLayer = %EndScreen
+@onready var drawings : Control = %Drawings
+@onready var end_screen_letter : Node2D = %EndScreenLetter
+@onready var drawing_grid : GridContainer = %DrawingGrid
 
 
 func _ready() -> void:
 	main_menu.show()
 	black_transition.show()
+	end_screen.hide()
 	happy_happy_cat.hide()
 	days_til_christmas.hide()
 
@@ -144,6 +162,7 @@ func _ready() -> void:
 
 	_black_transition()
 	letter_transition.global_position.y = INIT_LETTER_TRANSITION_POS
+	empty_name_prompt.hide()
 
 
 func _hover_button(button : Button, yes : bool) -> void:
@@ -185,7 +204,22 @@ func _next_day() -> void:
 	current_day += 1
 
 	if current_day > 7:
-		print("YAYAYAY")
+
+		var accuracy : float = (float(total_correct) / float(TOTAL_WISHES)) * 100.0
+		accuracy_label.text = "Accuracy of guesses:\n%.2f%%" % [accuracy]
+
+		drawings.hide()
+		end_screen.show()
+
+		for i : int in range(35):
+			var text_rect : TextureRect = drawing_grid.get_child(i)
+			if text_rect == null:
+				push_error("Why????? text_rect null")
+				return
+			var image : Image = images.get(i)
+			image.resize(64, 64)
+			text_rect.texture = ImageTexture.create_from_image(image)
+
 		return
 
 	wishes_today = wishes_per_day.get(current_day, [])
@@ -213,7 +247,12 @@ func _on_submit_button_pressed() -> void:
 
 	# Next letter
 	if item_name_guess.text == "":
-		push_warning("Add fallback for empty 'item_name_guess' text value.")
+		if not empty_name_timer.is_stopped():
+			empty_name_timer.stop()
+		empty_name_prompt.show()
+		empty_name_timer.start()
+		await empty_name_timer.timeout
+		empty_name_prompt.hide()
 		return
 
 	var tween : Tween = get_tree().create_tween().set_parallel(true)
@@ -262,17 +301,30 @@ func _on_submit_button_pressed() -> void:
 		1.5, # seconds
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
 
+	var wish : Wish = wishes_today.get(current_letter_index) as Wish
+
+	if wish.is_correct(item_name_guess.text):
+		total_correct += 1
+
 	wishes_today.remove_at(current_letter_index)
+
 	current_letter_index -= 1
 	next_letter_index -= 1
 
 	item_name_guess.text = ""
+
+	if canvas.image:
+		images.append(canvas.image)
+	else:
+		push_error("Canvas 'image' is somehow not a valid instance??")
+
 	canvas.submit()
 
 	yay_submit_sfx.play()
 
 	if next_letter_index == -2:
 		submit_button.disabled = true
+		main_menu_button.disabled = true
 		await get_tree().create_timer(2.0).timeout
 
 		happy_happy_cat.frame = 0
@@ -283,7 +335,7 @@ func _on_submit_button_pressed() -> void:
 		await get_tree().create_timer(2.5).timeout
 
 		black_transition.self_modulate.a = 1.0
-		days_til_christmas.text = DAYS.get(current_day, "YAYYYYY!!!\nYou win I think")
+		days_til_christmas.text = DAYS.get(current_day, "The gifts have\nbeen prepared!")
 		black_transition.show()
 		days_til_christmas.show()
 		$"BGM".stream_paused = true
@@ -303,6 +355,7 @@ func _on_submit_button_pressed() -> void:
 		black_transition.hide()
 		_letter_transition_part_two()
 		submit_button.disabled = false
+		main_menu_button.disabled = false
 
 
 func _black_transition() -> void:
@@ -377,4 +430,18 @@ func _on_play_button_pressed() -> void:
 func _on_main_menu_button_pressed() -> void:
 	await _letter_transition_part_one()
 	main_menu.show()
+	_letter_transition_part_two()
+
+
+func _on_check_drawing_button_pressed() -> void:
+	await _letter_transition_part_one()
+	end_screen_letter.hide()
+	drawings.show()
+	_letter_transition_part_two()
+
+
+func _on_close_drawing_button_pressed() -> void:
+	await _letter_transition_part_one()
+	end_screen_letter.show()
+	drawings.hide()
 	_letter_transition_part_two()

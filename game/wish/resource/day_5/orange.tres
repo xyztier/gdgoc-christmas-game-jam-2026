@@ -7,5 +7,5 @@ script = ExtResource("1_rgx2y")
 greetings = "Dear Santa,"
 writer = "Annoying"
 item_names = Array[String](["Orange"])
-hint = "Small orange circle."
+hint = "Small orange circle. Edible. Juicy."
 metadata/_custom_type_script = "uid://bfaqkhwnijdd8"

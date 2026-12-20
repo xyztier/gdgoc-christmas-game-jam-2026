@@ -1,5 +1,5 @@
 @tool
-extends Node2D
+class_name Canvas extends Node2D
 
 
 ## Credits:
