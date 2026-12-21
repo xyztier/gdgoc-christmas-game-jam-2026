@@ -45,7 +45,7 @@ script = ExtResource("1_s5w5b")
 
 [node name="Canvas" type="Sprite2D" parent="." unique_id=1699250503]
 unique_name_in_owner = true
-position = Vector2(912, 360)
+position = Vector2(1040, 400)
 texture = SubResource("ImageTexture_2fv5t")
 
 [node name="Ui" type="CanvasLayer" parent="." unique_id=655515588]
@@ -68,9 +68,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -432.0
-offset_top = -595.0
+offset_top = -627.0
 offset_right = -48.0
-offset_bottom = -496.0
+offset_bottom = -528.0
 grow_horizontal = 0
 grow_vertical = 0
 

@@ -1,9 +1,9 @@
 extends Node
 
 
-const INIT_LETTER_TRANSITION_POS : float = 912.0
+const INIT_LETTER_TRANSITION_POS : float = 950.0
 const MID_LETTER_TRANSITION_POS : float = 0.0
-const FINAL_LETTER_TRANSITION_POS : float = -865.0
+const FINAL_LETTER_TRANSITION_POS : float = -870.0
 
 const TOTAL_WISHES : int = 35 # okay
 
@@ -167,7 +167,7 @@ func _ready() -> void:
 	options_init_pos = options_letter.global_position
 
 	for b : Button in [options_button, play_button, credits_button]:
-		b.set_meta("init_gpos", Vector2(b.global_position.x, 780.0)) # MAGIC NUMBER
+		b.set_meta("init_gpos", Vector2(b.global_position.x, 845.0)) # MAGIC NUMBER
 		b.mouse_entered.connect(
 			func():
 				_hover_button(b, true)
@@ -247,7 +247,7 @@ func _next_day() -> void:
 				push_error("Why????? text_rect null")
 				return
 			var image : Image = images.get(i)
-			image.resize(104, 104)
+			image.resize(112, 112)
 			text_rect.texture = ImageTexture.create_from_image(image)
 
 		return

@@ -887,8 +887,8 @@ texture = SubResource("GradientTexture2D_kd3ar")
 
 [node name="CanvasHolderShadow" type="Sprite2D" parent="Gameplay" unique_id=430932809]
 z_index = -2
-position = Vector2(912.5, 332.5)
-scale = Vector2(7.171874, 9.265625)
+position = Vector2(1039.5, 369.99997)
+scale = Vector2(7.109376, 10.437499)
 texture = SubResource("GradientTexture2D_kd3ar")
 
 [node name="DecorLettersLol" type="Node2D" parent="Gameplay" unique_id=1011511144]
@@ -913,20 +913,24 @@ rotation = -1.7538797
 position = Vector2(558.00006, -253)
 rotation = -2.4276261
 
+[node name="Letter15" parent="Gameplay/DecorLettersLol" unique_id=339681920 instance=ExtResource("2_6vymn")]
+position = Vector2(872, -242)
+rotation = -1.5707964
+
 [node name="Letter12" parent="Gameplay/DecorLettersLol" unique_id=715183829 instance=ExtResource("2_6vymn")]
-position = Vector2(410, 820)
+position = Vector2(435, 851.53064)
 rotation = -0.053543247
 
-[node name="Letter6" parent="Gameplay/DecorLettersLol" unique_id=339681920 instance=ExtResource("2_6vymn")]
-position = Vector2(174, 816)
+[node name="Letter6" parent="Gameplay/DecorLettersLol" unique_id=833814196 instance=ExtResource("2_6vymn")]
+position = Vector2(187.33101, 851)
 rotation = 0.38966504
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Label5" type="Label" parent="Gameplay/DecorLettersLol" unique_id=19048556]
-offset_left = 536.00006
-offset_top = 630.0
-offset_right = 662.00006
-offset_bottom = 751.0
+offset_left = 561.00006
+offset_top = 661.53064
+offset_right = 687.00006
+offset_bottom = 782.53064
 rotation = -0.05185387
 theme_override_colors/font_color = Color(0, 0, 0, 0.20784314)
 theme_override_fonts/font = ExtResource("9_v0ilk")
@@ -934,12 +938,12 @@ theme_override_font_sizes/font_size = 20
 text = "ermmmmm"
 
 [node name="Letter13" parent="Gameplay/DecorLettersLol" unique_id=26728099 instance=ExtResource("2_6vymn")]
-position = Vector2(314.00003, 877.00006)
+position = Vector2(327.9532, 911)
 rotation = -1.4851904
 
 [node name="Letter14" parent="Gameplay/DecorLettersLol" unique_id=1897750006 instance=ExtResource("2_6vymn")]
 z_index = -2
-position = Vector2(1218, -235.99994)
+position = Vector2(1226.0001, -244.00003)
 rotation = -1.4851904
 
 [node name="Label" type="Label" parent="Gameplay/DecorLettersLol" unique_id=1913057855]
@@ -961,10 +965,10 @@ you
 so true"
 
 [node name="Label2" type="Label" parent="Gameplay/DecorLettersLol" unique_id=947916680]
-offset_left = 160.00002
-offset_top = 617.00006
-offset_right = 286.0
-offset_bottom = 738.00006
+offset_left = 173.95319
+offset_top = 651.0
+offset_right = 299.9532
+offset_bottom = 772.0
 rotation = 0.08235076
 theme_override_colors/font_color = Color(0, 0, 0, 0.20784314)
 theme_override_fonts/font = ExtResource("5_4dl4c")
@@ -1002,7 +1006,7 @@ position = Vector2(337, -220)
 rotation = -4.712389
 
 [node name="Letter5" parent="Gameplay/Letters" unique_id=486622518 instance=ExtResource("2_6vymn")]
-position = Vector2(366, 334)
+position = Vector2(441, 354)
 
 [node name="PaperSFX" type="AudioStreamPlayer2D" parent="Gameplay" unique_id=320189670]
 unique_name_in_owner = true
@@ -1017,10 +1021,10 @@ volume_db = 5.0
 
 [node name="MainMenuButton" type="Button" parent="Gameplay" unique_id=1300311740]
 unique_name_in_owner = true
-offset_left = 20.000015
-offset_top = 554.0
-offset_right = 146.00002
-offset_bottom = 610.0
+offset_left = 33.33102
+offset_top = 589.0
+offset_right = 159.33102
+offset_bottom = 645.0
 rotation = 0.37154338
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -1048,7 +1052,7 @@ z_index = -2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 688.0
+offset_left = 816.0
 offset_top = 32.0
 offset_right = -16.0
 offset_bottom = -24.0
@@ -1056,7 +1060,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_k5wvu")
-metadata/_edit_lock_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Gameplay" unique_id=337782786]
 layer = 0
@@ -1069,9 +1072,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -432.0
-offset_top = -80.0
+offset_top = -104.0
 offset_right = -184.0
-offset_bottom = -48.0
+offset_bottom = -72.0
 grow_horizontal = 0
 grow_vertical = 0
 focus_mode = 1
@@ -1086,9 +1089,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -168.0
-offset_top = -80.0
+offset_top = -104.0
 offset_right = -48.0
-offset_bottom = -48.0
+offset_bottom = -72.0
 grow_horizontal = 0
 grow_vertical = 0
 focus_mode = 0
@@ -1101,7 +1104,7 @@ scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
 
 [node name="Lights3" type="Sprite2D" parent="Gameplay" unique_id=1581613880]
-position = Vector2(348, 665)
+position = Vector2(503, 752)
 rotation = 2.8797934
 scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
@@ -1148,10 +1151,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 254.0
-offset_top = 7.0
-offset_right = 426.0
-offset_bottom = 51.0
+offset_left = 176.0
+offset_top = -56.0
+offset_right = 624.0
+offset_bottom = 176.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -1166,6 +1169,7 @@ horizontal_alignment = 1
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1611517191]
 unique_name_in_owner = true
+visible = false
 
 [node name="DESKKSSKSKSK" type="TextureRect" parent="MainMenu" unique_id=1896092032]
 z_index = -3
@@ -1179,24 +1183,25 @@ texture = ExtResource("4_yibi5")
 metadata/_edit_lock_ = true
 
 [node name="BackgroundLetter3" parent="MainMenu" unique_id=169659567 instance=ExtResource("2_6vymn")]
-position = Vector2(501, 277)
+position = Vector2(578, 317)
 rotation = -0.082376964
 scale = Vector2(0.9999997, 0.9999997)
 
 [node name="BackgroundLetter2" parent="MainMenu" unique_id=1327146966 instance=ExtResource("2_6vymn")]
-position = Vector2(607, 282)
+position = Vector2(658.00006, 316)
 rotation = 0.08572541
 scale = Vector2(0.99999976, 0.99999976)
 
 [node name="BackgroundLetter" parent="MainMenu" unique_id=1634526925 instance=ExtResource("2_6vymn")]
-position = Vector2(537, 272.00003)
+position = Vector2(605.99994, 317)
 rotation = -0.029963454
 scale = Vector2(0.99999976, 0.99999976)
 
 [node name="TitleLetter" parent="MainMenu" unique_id=1370372311 instance=ExtResource("2_6vymn")]
-position = Vector2(573, 259)
+position = Vector2(635, 315)
 rotation = 0.09220857
 scale = Vector2(0.9999998, 0.9999998)
+metadata/_edit_group_ = true
 
 [node name="Label" type="Label" parent="MainMenu/TitleLetter" unique_id=1677129096]
 offset_left = -207.25323
@@ -1214,12 +1219,17 @@ horizontal_alignment = 1
 [node name="Letters" type="Node2D" parent="MainMenu" unique_id=30002908]
 
 [node name="DecorLetter" parent="MainMenu/Letters" unique_id=1790384851 instance=ExtResource("2_6vymn")]
-position = Vector2(101.99999, 789.0001)
+position = Vector2(98.00001, 867.00006)
 rotation = -1.3576843
 scale = Vector2(0.9999999, 0.9999999)
 
 [node name="DecorLetter2" parent="MainMenu/Letters" unique_id=277869903 instance=ExtResource("2_6vymn")]
-position = Vector2(593, 763)
+position = Vector2(535, 846.00006)
+rotation = 3.0938673
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DecorLetter9" parent="MainMenu/Letters" unique_id=1871145621 instance=ExtResource("2_6vymn")]
+position = Vector2(961.00006, 824.00006)
 rotation = 3.0938673
 scale = Vector2(0.99999994, 0.99999994)
 
@@ -1233,13 +1243,18 @@ position = Vector2(1188.0001, -126.000015)
 rotation = 2.997951
 scale = Vector2(0.99999994, 0.99999994)
 
+[node name="DecorLetter8" parent="MainMenu/Letters" unique_id=1517513053 instance=ExtResource("2_6vymn")]
+position = Vector2(1396, 56.000015)
+rotation = 3.403392
+scale = Vector2(0.99999994, 0.99999994)
+
 [node name="DecorLetter5" parent="MainMenu/Letters" unique_id=1878628843 instance=ExtResource("2_6vymn")]
 position = Vector2(718, -169.00002)
 rotation = 3.1590915
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="DecorLetter6" parent="MainMenu/Letters" unique_id=68448412 instance=ExtResource("2_6vymn")]
-position = Vector2(1274, 559)
+position = Vector2(1350.0001, 564)
 rotation = 3.1590915
 scale = Vector2(0.99999994, 0.99999994)
 
@@ -1250,8 +1265,9 @@ scale = Vector2(0.99999994, 0.99999994)
 
 [node name="OptionsLetter" parent="MainMenu/Letters" unique_id=822051658 instance=ExtResource("2_6vymn")]
 unique_name_in_owner = true
-position = Vector2(576, 786)
+position = Vector2(632, 866)
 rotation = -1.5290084
+metadata/_edit_group_ = true
 
 [node name="OptionsButton" type="Button" parent="MainMenu/Letters/OptionsLetter" unique_id=515663764]
 unique_name_in_owner = true
@@ -1321,8 +1337,9 @@ horizontal_alignment = 1
 
 [node name="CreditsLetter" parent="MainMenu/Letters" unique_id=855808756 instance=ExtResource("2_6vymn")]
 unique_name_in_owner = true
-position = Vector2(996, 780)
+position = Vector2(1069, 858.00006)
 rotation = -1.6135031
+metadata/_edit_group_ = true
 
 [node name="CreditsButton" type="Button" parent="MainMenu/Letters/CreditsLetter" unique_id=839625483]
 unique_name_in_owner = true
@@ -1375,9 +1392,10 @@ Christmas 2026 Jam."
 horizontal_alignment = 1
 
 [node name="PlayLetter" parent="MainMenu/Letters" unique_id=437603026 instance=ExtResource("2_6vymn")]
-position = Vector2(162.99998, 780.00006)
+position = Vector2(200.00003, 845)
 rotation = -1.4445131
 scale = Vector2(0.9999999, 0.9999999)
+metadata/_edit_group_ = true
 
 [node name="PlayButton" type="Button" parent="MainMenu/Letters/PlayLetter" unique_id=1498516828]
 unique_name_in_owner = true
@@ -1413,13 +1431,13 @@ scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
 
 [node name="Lights2" type="Sprite2D" parent="MainMenu" unique_id=406307356]
-position = Vector2(1096, 179)
+position = Vector2(1204.9999, 220.00003)
 rotation = 1.3089969
 scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
 
 [node name="Lights3" type="Sprite2D" parent="MainMenu" unique_id=1453208592]
-position = Vector2(158, 637)
+position = Vector2(169, 694.99994)
 rotation = 3.403392
 scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
@@ -1443,12 +1461,12 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 
 [node name="LettersShado" type="Sprite2D" parent="EndScreen/EndScreenLetter" unique_id=776374719]
-position = Vector2(576, 330)
+position = Vector2(640, 360)
 scale = Vector2(8.500001, 6.1875005)
 texture = SubResource("GradientTexture2D_kd3ar")
 
 [node name="Letter" parent="EndScreen/EndScreenLetter" unique_id=1256866971 instance=ExtResource("2_6vymn")]
-position = Vector2(576, 324)
+position = Vector2(640, 360)
 
 [node name="DearPlayer" type="Label" parent="EndScreen/EndScreenLetter/Letter" unique_id=87023507]
 anchors_preset = 14
@@ -1534,6 +1552,7 @@ flat = true
 
 [node name="Drawings" type="Control" parent="EndScreen" unique_id=1696616358]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1784,7 +1803,7 @@ vertical_alignment = 1
 
 [node name="LetterTransition" type="Node2D" parent="Transition" unique_id=1837818416]
 unique_name_in_owner = true
-position = Vector2(0, -865)
+position = Vector2(0, 950)
 
 [node name="Letter" parent="Transition/LetterTransition" unique_id=566857827 instance=ExtResource("2_6vymn")]
 position = Vector2(682, 319)
@@ -1817,6 +1836,14 @@ rotation = -2.3561943
 [node name="Letter8" parent="Transition/LetterTransition" unique_id=1233926592 instance=ExtResource("2_6vymn")]
 position = Vector2(575, -19)
 rotation = -3.1415925
+
+[node name="Letter9" parent="Transition/LetterTransition" unique_id=236894003 instance=ExtResource("2_6vymn")]
+position = Vector2(1353, 141)
+rotation = -3.3643587
+
+[node name="Letter10" parent="Transition/LetterTransition" unique_id=390060987 instance=ExtResource("2_6vymn")]
+position = Vector2(1262, 584)
+rotation = -1.6772201
 
 [node name="ApplauseSFX" type="AudioStreamPlayer2D" parent="Transition" unique_id=1235536387]
 unique_name_in_owner = true
