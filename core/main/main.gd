@@ -142,6 +142,8 @@ var screen_center_pos : Vector2 = Vector2.ZERO
 @onready var options_letter : Letter = %OptionsLetter
 @onready var credits_letter : Letter = %CreditsLetter
 
+@onready var draw_here_label : Label = %DrawHereLabel
+
 
 func _ready() -> void:
 	main_menu.show()
@@ -149,6 +151,13 @@ func _ready() -> void:
 	end_screen.hide()
 	happy_happy_cat.hide()
 	days_til_christmas.hide()
+	draw_here_label.show()
+
+	canvas.drawn.connect(
+		func() -> void:
+			draw_here_label.hide()
+			print("called")
+	)
 
 	screen_center_pos = get_viewport().get_visible_rect().size / 2.0
 
@@ -183,10 +192,8 @@ func _ready() -> void:
 
 func _hover_button(button : Button, yes : bool) -> void:
 	if button == credits_button and credits_opened:
-		print("returned1")
 		return
 	elif button == options_button and options_opened:
-		print("returned2")
 		return
 
 	var tween : Tween = create_tween()
@@ -240,7 +247,7 @@ func _next_day() -> void:
 				push_error("Why????? text_rect null")
 				return
 			var image : Image = images.get(i)
-			image.resize(64, 64)
+			image.resize(104, 104)
 			text_rect.texture = ImageTexture.create_from_image(image)
 
 		return
@@ -442,11 +449,16 @@ func _on_play_button_pressed() -> void:
 		days_til_christmas.hide()
 		black_transition.hide()
 
+		credits_letter.global_position = credits_init_pos
+		options_letter.global_position = options_init_pos
+
 		_letter_transition_part_two()
 
 	else:
 		await _letter_transition_part_one()
 		main_menu.hide()
+		credits_letter.global_position = credits_init_pos
+		options_letter.global_position = options_init_pos
 		_letter_transition_part_two()
 
 

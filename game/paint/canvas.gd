@@ -2,6 +2,9 @@
 class_name Canvas extends Node2D
 
 
+signal drawn
+
+
 ## Credits:
 ## "Drawing Art in Godot | How to create a paint system"
 ## - Octodemy
@@ -19,6 +22,8 @@ class_name Canvas extends Node2D
 
 var image : Image = null
 var bucket_fill : bool = false
+
+var has_drawn : bool = false
 
 
 @onready var colors : GridContainer = %Colors
@@ -63,6 +68,10 @@ func _input(event : InputEvent) -> void:
 
 			_paint(image_pos)
 			canvas.texture.update(image)
+
+			if not has_drawn and canvas.get_rect().has_point(image_pos):
+				has_drawn = true
+				drawn.emit()
 
 	elif event is InputEventMouseMotion:
 		if event.button_mask == MOUSE_BUTTON_LEFT:
