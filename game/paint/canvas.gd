@@ -31,6 +31,7 @@ var has_drawn : bool = false
 @onready var canvas : Sprite2D = %Canvas
 @onready var fill_label : Label = %FillLabel
 @onready var color_highlight: ColorRect = %ColorHighlight
+@onready var canvas_editor : VBoxContainer = %CanvasEditor
 
 
 func _ready() -> void:

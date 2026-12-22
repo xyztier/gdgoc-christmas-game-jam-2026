@@ -878,17 +878,12 @@ script = ExtResource("1_vwfi5")
 
 [node name="Paint" parent="Gameplay" unique_id=2136860228 instance=ExtResource("1_8fcwd")]
 unique_name_in_owner = true
+position = Vector2(1040, 352)
 
 [node name="LettersShadow" type="Sprite2D" parent="Gameplay" unique_id=163784816]
 unique_name_in_owner = true
 position = Vector2(345, 14.999999)
 scale = Vector2(6.5000005, 2.125)
-texture = SubResource("GradientTexture2D_kd3ar")
-
-[node name="CanvasHolderShadow" type="Sprite2D" parent="Gameplay" unique_id=430932809]
-z_index = -2
-position = Vector2(1039.5, 369.99997)
-scale = Vector2(7.109376, 10.437499)
 texture = SubResource("GradientTexture2D_kd3ar")
 
 [node name="DecorLettersLol" type="Node2D" parent="Gameplay" unique_id=1011511144]
@@ -1047,6 +1042,7 @@ texture = ExtResource("4_yibi5")
 metadata/_edit_lock_ = true
 
 [node name="CanvasHolder" type="TextureRect" parent="Gameplay" unique_id=334384720]
+unique_name_in_owner = true
 self_modulate = Color(0.9562567, 0.6156114, 3.85046e-06, 1)
 z_index = -2
 anchors_preset = 15
@@ -1061,41 +1057,37 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_k5wvu")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Gameplay" unique_id=337782786]
-layer = 0
-
-[node name="ItemNameGuess" type="LineEdit" parent="Gameplay/CanvasLayer" unique_id=1056133278]
-unique_name_in_owner = true
-anchors_preset = 3
-anchor_left = 1.0
+[node name="HBoxContainer" type="HBoxContainer" parent="Gameplay/CanvasHolder" unique_id=1137045900]
+layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -432.0
-offset_top = -104.0
-offset_right = -184.0
-offset_bottom = -72.0
-grow_horizontal = 0
+offset_left = 32.0
+offset_top = -71.0
+offset_right = -32.0
+offset_bottom = -40.0
+grow_horizontal = 2
 grow_vertical = 0
+
+[node name="ItemNameGuess" type="LineEdit" parent="Gameplay/CanvasHolder/HBoxContainer" unique_id=979181359]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.91
 focus_mode = 1
 placeholder_text = "What is the name of this item?"
 alignment = 1
 
-[node name="SubmitButton" type="Button" parent="Gameplay/CanvasLayer" unique_id=353700813]
+[node name="SubmitButton" type="Button" parent="Gameplay/CanvasHolder/HBoxContainer" unique_id=974582513]
 unique_name_in_owner = true
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -168.0
-offset_top = -104.0
-offset_right = -48.0
-offset_bottom = -72.0
-grow_horizontal = 0
-grow_vertical = 0
+layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 text = "SUBMIT"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Gameplay" unique_id=337782786]
+layer = 0
 
 [node name="Lights2" type="Sprite2D" parent="Gameplay" unique_id=1260302364]
 position = Vector2(535, -5.9999924)
@@ -1151,10 +1143,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 176.0
-offset_top = -56.0
-offset_right = 624.0
-offset_bottom = 176.0
+offset_left = 208.0
+offset_top = -200.0
+offset_right = 592.0
+offset_bottom = 184.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -1166,6 +1158,7 @@ change the brush size,
 guess the wish item,
 and submit!"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MainMenu" type="CanvasLayer" parent="." unique_id=1611517191]
 unique_name_in_owner = true
@@ -1182,28 +1175,32 @@ mouse_filter = 2
 texture = ExtResource("4_yibi5")
 metadata/_edit_lock_ = true
 
-[node name="BackgroundLetter3" parent="MainMenu" unique_id=169659567 instance=ExtResource("2_6vymn")]
-position = Vector2(578, 317)
+[node name="TitleLetters" type="Node2D" parent="MainMenu" unique_id=83103527]
+unique_name_in_owner = true
+position = Vector2(640, 360)
+
+[node name="BackgroundLetter3" parent="MainMenu/TitleLetters" unique_id=169659567 instance=ExtResource("2_6vymn")]
+position = Vector2(-56.000008, -32)
 rotation = -0.082376964
+scale = Vector2(0.99999964, 0.99999964)
+
+[node name="BackgroundLetter2" parent="MainMenu/TitleLetters" unique_id=1327146966 instance=ExtResource("2_6vymn")]
+position = Vector2(32.000004, -24)
+rotation = 0.08572541
 scale = Vector2(0.9999997, 0.9999997)
 
-[node name="BackgroundLetter2" parent="MainMenu" unique_id=1327146966 instance=ExtResource("2_6vymn")]
-position = Vector2(658.00006, 316)
-rotation = 0.08572541
-scale = Vector2(0.99999976, 0.99999976)
-
-[node name="BackgroundLetter" parent="MainMenu" unique_id=1634526925 instance=ExtResource("2_6vymn")]
-position = Vector2(605.99994, 317)
+[node name="BackgroundLetter" parent="MainMenu/TitleLetters" unique_id=1634526925 instance=ExtResource("2_6vymn")]
+position = Vector2(-24.000004, -48)
 rotation = -0.029963454
-scale = Vector2(0.99999976, 0.99999976)
+scale = Vector2(0.9999997, 0.9999997)
 
-[node name="TitleLetter" parent="MainMenu" unique_id=1370372311 instance=ExtResource("2_6vymn")]
-position = Vector2(635, 315)
+[node name="TitleLetter" parent="MainMenu/TitleLetters" unique_id=1370372311 instance=ExtResource("2_6vymn")]
+position = Vector2(3.5762787e-07, -48)
 rotation = 0.09220857
 scale = Vector2(0.9999998, 0.9999998)
 metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="MainMenu/TitleLetter" unique_id=1677129096]
+[node name="Label" type="Label" parent="MainMenu/TitleLetters/TitleLetter" unique_id=1677129096]
 offset_left = -207.25323
 offset_top = -69.210556
 offset_right = 212.74677
@@ -1239,7 +1236,7 @@ rotation = 2.8797934
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="DecorLetter4" parent="MainMenu/Letters" unique_id=751567791 instance=ExtResource("2_6vymn")]
-position = Vector2(1188.0001, -126.000015)
+position = Vector2(1264, -135.99998)
 rotation = 2.997951
 scale = Vector2(0.99999994, 0.99999994)
 
@@ -1263,13 +1260,20 @@ position = Vector2(-189.99988, 245)
 rotation = 3.1590915
 scale = Vector2(0.99999994, 0.99999994)
 
-[node name="OptionsLetter" parent="MainMenu/Letters" unique_id=822051658 instance=ExtResource("2_6vymn")]
+[node name="LetterButtons" type="Node2D" parent="MainMenu/Letters" unique_id=1387799616]
 unique_name_in_owner = true
-position = Vector2(632, 866)
-rotation = -1.5290084
+position = Vector2(640, 360)
+rotation = -3.1240938
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="OptionsLetter" parent="MainMenu/Letters/LetterButtons" unique_id=822051658 instance=ExtResource("2_6vymn")]
+unique_name_in_owner = true
+position = Vector2(23.176119, -504.48288)
+rotation = 1.5950855
+scale = Vector2(1.0000001, 1.0000001)
 metadata/_edit_group_ = true
 
-[node name="OptionsButton" type="Button" parent="MainMenu/Letters/OptionsLetter" unique_id=515663764]
+[node name="OptionsButton" type="Button" parent="MainMenu/Letters/LetterButtons/OptionsLetter" unique_id=515663764]
 unique_name_in_owner = true
 offset_left = 260.16302
 offset_top = -191.7449
@@ -1282,7 +1286,7 @@ theme_override_constants/line_spacing = -8
 theme_override_font_sizes/font_size = 64
 flat = true
 
-[node name="Label" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=1094523770]
+[node name="Label" type="Label" parent="MainMenu/Letters/LetterButtons/OptionsLetter" unique_id=1094523770]
 offset_left = 219.03165
 offset_top = -195.32074
 offset_right = 610.8924
@@ -1296,7 +1300,7 @@ theme_override_font_sizes/font_size = 80
 text = "OPTIONS"
 horizontal_alignment = 1
 
-[node name="VolumeLabel" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=60462318]
+[node name="VolumeLabel" type="Label" parent="MainMenu/Letters/LetterButtons/OptionsLetter" unique_id=60462318]
 offset_left = 105.75409
 offset_top = -205.34119
 offset_right = 513.3031
@@ -1310,7 +1314,7 @@ theme_override_font_sizes/font_size = 32
 text = "Master Volume"
 horizontal_alignment = 1
 
-[node name="VolumeSlider" type="HSlider" parent="MainMenu/Letters/OptionsLetter" unique_id=470536301]
+[node name="VolumeSlider" type="HSlider" parent="MainMenu/Letters/LetterButtons/OptionsLetter" unique_id=470536301]
 offset_left = 59.75959
 offset_top = -150.62799
 offset_right = 353.6106
@@ -1320,7 +1324,7 @@ min_value = -7.0
 max_value = 7.0
 step = 0.1
 
-[node name="Label3" type="Label" parent="MainMenu/Letters/OptionsLetter" unique_id=1454646825]
+[node name="Label3" type="Label" parent="MainMenu/Letters/LetterButtons/OptionsLetter" unique_id=1454646825]
 offset_left = -110.39148
 offset_top = -204.31067
 offset_right = 297.15753
@@ -1335,13 +1339,14 @@ text = "Uhhh yeah that's all
 I could think of"
 horizontal_alignment = 1
 
-[node name="CreditsLetter" parent="MainMenu/Letters" unique_id=855808756 instance=ExtResource("2_6vymn")]
+[node name="CreditsLetter" parent="MainMenu/Letters/LetterButtons" unique_id=855808756 instance=ExtResource("2_6vymn")]
 unique_name_in_owner = true
-position = Vector2(1069, 858.00006)
-rotation = -1.6135031
+position = Vector2(-408.7578, -496.92374)
+rotation = 1.5105908
+scale = Vector2(1.0000001, 1.0000001)
 metadata/_edit_group_ = true
 
-[node name="CreditsButton" type="Button" parent="MainMenu/Letters/CreditsLetter" unique_id=839625483]
+[node name="CreditsButton" type="Button" parent="MainMenu/Letters/LetterButtons/CreditsLetter" unique_id=839625483]
 unique_name_in_owner = true
 offset_left = 259.68463
 offset_top = -198.56487
@@ -1354,7 +1359,7 @@ theme_override_constants/line_spacing = -8
 theme_override_font_sizes/font_size = 64
 flat = true
 
-[node name="Label" type="Label" parent="MainMenu/Letters/CreditsLetter" unique_id=1730676331]
+[node name="Label" type="Label" parent="MainMenu/Letters/LetterButtons/CreditsLetter" unique_id=1730676331]
 offset_left = 217.77814
 offset_top = -199.58948
 offset_right = 609.63885
@@ -1368,7 +1373,7 @@ theme_override_font_sizes/font_size = 80
 text = "CREDITS"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="MainMenu/Letters/CreditsLetter" unique_id=64480123]
+[node name="Label2" type="Label" parent="MainMenu/Letters/LetterButtons/CreditsLetter" unique_id=64480123]
 offset_left = 136.8949
 offset_top = -204.04675
 offset_right = 544.4439
@@ -1391,13 +1396,12 @@ Made for the GDGoC
 Christmas 2026 Jam."
 horizontal_alignment = 1
 
-[node name="PlayLetter" parent="MainMenu/Letters" unique_id=437603026 instance=ExtResource("2_6vymn")]
-position = Vector2(200.00003, 845)
-rotation = -1.4445131
-scale = Vector2(0.9999999, 0.9999999)
+[node name="PlayLetter" parent="MainMenu/Letters/LetterButtons" unique_id=437603026 instance=ExtResource("2_6vymn")]
+position = Vector2(447.39124, -495.90433)
+rotation = 1.6795808
 metadata/_edit_group_ = true
 
-[node name="PlayButton" type="Button" parent="MainMenu/Letters/PlayLetter" unique_id=1498516828]
+[node name="PlayButton" type="Button" parent="MainMenu/Letters/LetterButtons/PlayLetter" unique_id=1498516828]
 unique_name_in_owner = true
 offset_left = 262.56805
 offset_top = -194.01868
@@ -1410,7 +1414,7 @@ theme_override_constants/line_spacing = -8
 theme_override_font_sizes/font_size = 64
 flat = true
 
-[node name="Label" type="Label" parent="MainMenu/Letters/PlayLetter" unique_id=1431930274]
+[node name="Label" type="Label" parent="MainMenu/Letters/LetterButtons/PlayLetter" unique_id=1431930274]
 offset_left = 223.42146
 offset_top = -211.02826
 offset_right = 615.28217
@@ -1431,7 +1435,8 @@ scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
 
 [node name="Lights2" type="Sprite2D" parent="MainMenu" unique_id=406307356]
-position = Vector2(1204.9999, 220.00003)
+unique_name_in_owner = true
+position = Vector2(1215.9999, 224)
 rotation = 1.3089969
 scale = Vector2(0.10082495, 0.10082493)
 texture = ExtResource("9_xwlw8")
@@ -1444,7 +1449,6 @@ texture = ExtResource("9_xwlw8")
 
 [node name="EndScreen" type="CanvasLayer" parent="." unique_id=983762802]
 unique_name_in_owner = true
-visible = false
 
 [node name="DESKKSSKSKSK" type="TextureRect" parent="EndScreen" unique_id=1149921282]
 z_index = -3
@@ -1461,12 +1465,11 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 
 [node name="LettersShado" type="Sprite2D" parent="EndScreen/EndScreenLetter" unique_id=776374719]
-position = Vector2(640, 360)
+position = Vector2(0, 8)
 scale = Vector2(8.500001, 6.1875005)
 texture = SubResource("GradientTexture2D_kd3ar")
 
 [node name="Letter" parent="EndScreen/EndScreenLetter" unique_id=1256866971 instance=ExtResource("2_6vymn")]
-position = Vector2(640, 360)
 
 [node name="DearPlayer" type="Label" parent="EndScreen/EndScreenLetter/Letter" unique_id=87023507]
 anchors_preset = 14
@@ -1859,10 +1862,11 @@ volume_db = -15.0
 autoplay = true
 
 [connection signal="pressed" from="Gameplay/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="Gameplay/CanvasLayer/SubmitButton" to="." method="_on_submit_button_pressed"]
-[connection signal="pressed" from="MainMenu/Letters/OptionsLetter/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="value_changed" from="MainMenu/Letters/OptionsLetter/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
-[connection signal="pressed" from="MainMenu/Letters/CreditsLetter/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="MainMenu/Letters/PlayLetter/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="button_up" from="Gameplay/CanvasHolder/HBoxContainer/SubmitButton" to="." method="_on_submit_button_button_up"]
+[connection signal="pressed" from="Gameplay/CanvasHolder/HBoxContainer/SubmitButton" to="." method="_on_submit_button_pressed"]
+[connection signal="pressed" from="MainMenu/Letters/LetterButtons/OptionsLetter/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="value_changed" from="MainMenu/Letters/LetterButtons/OptionsLetter/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
+[connection signal="pressed" from="MainMenu/Letters/LetterButtons/CreditsLetter/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MainMenu/Letters/LetterButtons/PlayLetter/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="EndScreen/EndScreenLetter/Letter/CheckDrawingButton" to="." method="_on_check_drawing_button_pressed"]
 [connection signal="pressed" from="EndScreen/Drawings/MarginContainer/HBoxContainer/CloseDrawingButton" to="." method="_on_close_drawing_button_pressed"]

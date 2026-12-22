@@ -141,8 +141,13 @@ var screen_center_pos : Vector2 = Vector2.ZERO
 
 @onready var options_letter : Letter = %OptionsLetter
 @onready var credits_letter : Letter = %CreditsLetter
+@onready var letter_buttons : Node2D = %LetterButtons
+@onready var title_letters : Node2D = %TitleLetters
 
 @onready var draw_here_label : Label = %DrawHereLabel
+@onready var canvas_holder : TextureRect = %CanvasHolder
+
+@onready var lights_2 : Sprite2D = %Lights2
 
 
 func _ready() -> void:
@@ -156,10 +161,25 @@ func _ready() -> void:
 	canvas.drawn.connect(
 		func() -> void:
 			draw_here_label.hide()
-			print("called")
 	)
 
-	screen_center_pos = get_viewport().get_visible_rect().size / 2.0
+	canvas.global_position = canvas_holder.global_position + (
+		canvas_holder.size / 2.0
+	)
+	var canvas_center : Vector2 = canvas.global_position - (
+		canvas.canvas.get_rect().size / 2.0
+	)
+	draw_here_label.global_position = canvas_center
+	canvas.canvas_editor.global_position = canvas_center + Vector2(0, -112.0)
+
+	var screen_size : Vector2 = get_viewport().get_visible_rect().size
+	letter_buttons.global_position.x = screen_size.x / 2.0
+	screen_center_pos = screen_size / 2.0
+	title_letters.global_position = screen_center_pos
+
+	lights_2.global_position.x = screen_size.x - 80.0
+
+	end_screen_letter.global_position = screen_center_pos
 
 	#$BGM.connect("finished", func() -> void: $BGM.play())
 
@@ -565,3 +585,7 @@ func _on_volume_slider_value_changed(value : float) -> void:
 		AudioServer.set_bus_volume_db(0, -100.0)
 	else:
 		AudioServer.set_bus_volume_db(0, value)
+
+
+func _on_submit_button_button_up() -> void:
+	pass # Replace with function body.
